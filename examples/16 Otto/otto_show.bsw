@@ -1,0 +1,35 @@
+{
+  "sig": "v1:25bb97bfac772c90242ca468e9d2a7d0df5ff2eb13a05117fab0888883866af5",
+  "example": {
+    "title": {
+      "en": "Otto shows off",
+      "si": "Otto පෙන්නුම් කරයි",
+      "ta": "Otto காட்சி"
+    },
+    "description": {
+      "en": "Otto walks, turns, jumps, dances the moonwalk, sings and makes a happy face. Legs on 2–5, buzzer on 13.",
+      "si": "Otto ඇවිද, හැරී, පැන, මූන්වෝක් නටා, ගී ගයා සතුටු මුහුණක් පෙන්වයි. කකුල් 2–5, බසරය 13.",
+      "ta": "Otto நடந்து, திரும்பி, குதித்து, மூன்வாக் ஆடி, பாடி, மகிழ்ச்சி முகம் காட்டும். கால்கள் 2–5, பஸர் 13."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Otto DIY (Nano)",
+  "fqbn": "arduino:avr:nano:cpu=atmega328",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "otto_init", "params": {"yll": "2", "ylr": "3", "yfl": "4", "yfr": "5", "buzz": "13"} },
+        { "type": "otto_sing", "params": {"song": "S_connection"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "otto_walk", "params": {"steps": "4", "speed": "1000", "dir": "1"} },
+        { "type": "otto_turn", "params": {"steps": "2", "speed": "1000", "dir": "1"} },
+        { "type": "otto_jump", "params": {"steps": "1", "speed": "2000"} },
+        { "type": "otto_dance", "params": {"move": "moonwalker", "steps": "3", "speed": "1000", "height": "20"} },
+        { "type": "otto_sing", "params": {"song": "S_happy"} },
+        { "type": "otto_gesture", "params": {"gesture": "OttoHappy"} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] }
+  ]
+}

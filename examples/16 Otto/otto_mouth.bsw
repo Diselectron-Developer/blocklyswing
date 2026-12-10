@@ -1,0 +1,45 @@
+{
+  "sig": "v1:68726145c5552db1b904e9b49e0c171539f8e5c3bbc1c78335b57e37537645f7",
+  "example": {
+    "title": {
+      "en": "Otto's LED mouth",
+      "si": "Otto ගේ LED මුඛය",
+      "ta": "Otto வின் LED வாய்"
+    },
+    "description": {
+      "en": "An 8×8 LED mouth (DIN 10, CS 11, CLK 12) smiles, shows a heart, counts down, scrolls a word and draws a dot that moves.",
+      "si": "8×8 LED මුඛයක් (DIN 10, CS 11, CLK 12) සිනාසී, හදවතක් පෙන්වා, පසුපසට ගණන් කර, වචනයක් ගලා යවා, චලනය වන තිතක් අඳියි.",
+      "ta": "8×8 LED வாய் (DIN 10, CS 11, CLK 12) புன்னகைத்து, இதயம் காட்டி, பின்னோக்கி எண்ணி, ஒரு சொல்லை உருட்டி, நகரும் புள்ளியை வரையும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Otto DIY (Nano)",
+  "fqbn": "arduino:avr:nano:cpu=atmega328",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "otto_init", "params": {"yll": "2", "ylr": "3", "yfl": "4", "yfr": "5", "buzz": "13"} },
+        { "type": "otto_mouth_init", "params": {"din": "10", "cs": "11", "clk": "12", "rot": "1"} },
+        { "type": "otto_mouth_brightness", "params": {"b": "5"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "otto_mouth", "params": {"shape": "smile"} },
+        { "type": "delay_ms", "params": {"ms": "1000"} },
+        { "type": "otto_mouth", "params": {"shape": "heart"} },
+        { "type": "delay_ms", "params": {"ms": "1000"} },
+        { "type": "otto_mouth", "params": {"shape": "three"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "otto_mouth", "params": {"shape": "two"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "otto_mouth", "params": {"shape": "one"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "otto_mouth_text", "params": {"text": "OTTO", "speed": "80"} },
+        { "type": "otto_mouth_clear", "params": {} },
+        { "type": "for", "params": {"var": "x", "from": "0", "to": "8", "step": "1"}, "slots": {"children": [
+          { "type": "otto_mouth_led", "params": {"x": "x", "y": "3", "on": "true"} },
+          { "type": "delay_ms", "params": {"ms": "100"} },
+          { "type": "otto_mouth_led", "params": {"x": "x", "y": "3", "on": "false"} }]} }]} }] }
+  ]
+}

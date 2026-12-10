@@ -1,0 +1,59 @@
+{
+  "sig": "v1:cf66e0e576cfc1dc2db020ac9381db0f64fcca125e6649c12ee58411c36f278f",
+  "example": {
+    "title": {
+      "en": "WiFi car from a phone browser",
+      "si": "දුරකථන බ්‍රවුසරයෙන් WiFi කාර්",
+      "ta": "தொலைபேசி உலாவியிலிருந்து WiFi கார்"
+    },
+    "description": {
+      "en": "Joins your WiFi and serves a page with arrows. Two motors on a TB6612FNG (left 25, 26, PWM 27 · right 14, 12, PWM 13 · STBY 33).",
+      "si": "ඔබේ WiFi වෙත සම්බන්ධ වී ඊතල සහිත පිටුවක් සපයයි. TB6612FNG හි මෝටර් දෙක (වම 25, 26, PWM 27 · දකුණ 14, 12, PWM 13 · STBY 33).",
+      "ta": "உங்கள் WiFi யில் இணைந்து அம்புகளுடன் பக்கத்தை வழங்கும். TB6612FNG இல் இரண்டு மோட்டார்கள் (இடம் 25, 26, PWM 27 · வலம் 14, 12, PWM 13 · STBY 33)."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP32 Dev Module",
+  "fqbn": "esp32:esp32:esp32",
+  "variables": {"go": "String"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "motor_tb6612", "params": {"name": "leftMotor", "in1": "25", "in2": "26", "pwm": "27", "stby": "33"} },
+        { "type": "motor_tb6612", "params": {"name": "rightMotor", "in1": "14", "in2": "12", "pwm": "13", "stby": "33"} },
+        { "type": "wifi_connect", "params": {"ssid": "MyNetwork", "password": "password"} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "wifi_ip", "params": {} }]} },
+        { "type": "web_on", "params": {"path": "/", "func": "drive"} },
+        { "type": "web_begin", "params": {"port": "80"} }]} }] },
+    { "x": 40, "y": 396, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "web_handle", "params": {} }]} }] },
+    { "x": 600, "y": 30, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "drive", "params": ""}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "go", "value": "x"}, "inputs": {"value": [
+          { "type": "web_arg", "params": {"name": "go"} }]} },
+        { "type": "if", "params": {"condition": "x", "condition1": "x", "condition2": "x", "condition3": "x"}, "mutation": {"elseIf": 3, "else": true}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "go"} }], "b": [
+            { "type": "text", "params": {"text": "f"} }]} }], "condition1": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "go"} }], "b": [
+            { "type": "text", "params": {"text": "b"} }]} }], "condition2": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "go"} }], "b": [
+            { "type": "text", "params": {"text": "l"} }]} }], "condition3": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "go"} }], "b": [
+            { "type": "text", "params": {"text": "r"} }]} }]}, "slots": {"children": [
+          { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "forward", "speed": "220"} }], "do1": [
+          { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "backward", "speed": "220"} }], "do2": [
+          { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "left", "speed": "180"} }], "do3": [
+          { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "right", "speed": "180"} }], "else": [
+          { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "stop", "speed": "0"} }]} },
+        { "type": "web_send", "params": {"status": "200", "mime": "text/html", "body": "\"<h1><a href='/?go=f'>&uarr;</a><br><a href='/?go=l'>&larr;</a> <a href='/?go=s'>&#9632;</a> <a href='/?go=r'>&rarr;</a><br><a href='/?go=b'>&darr;</a></h1>\""} }]} }] }
+  ]
+}

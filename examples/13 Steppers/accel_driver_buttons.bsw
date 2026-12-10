@@ -1,0 +1,49 @@
+{
+  "sig": "v1:d552fd08fcb9093bdd48e3acda9905a7206bd07a2996384d098721833b19e81a",
+  "example": {
+    "title": {
+      "en": "AccelStepper with buttons (A4988)",
+      "si": "බොත්තම් සමඟ AccelStepper (A4988)",
+      "ta": "பொத்தான்களுடன் AccelStepper (A4988)"
+    },
+    "description": {
+      "en": "STEP 3, DIR 4. At start it moves 1600 steps and waits. Then: button 2 adds 800 steps, button 3 slows to a stop, hold button 5 to run at a constant speed.",
+      "si": "STEP 3, DIR 4. ආරම්භයේදී පියවර 1600 ක් ගොස් රැඳේ. පසුව: බොත්තම 2 පියවර 800 ක් එක් කරයි, බොත්තම 3 සෙමින් නවත්වයි, නියත වේගයකට බොත්තම 5 ඔබාගෙන සිටින්න.",
+      "ta": "STEP 3, DIR 4. தொடக்கத்தில் 1600 படிகள் நகர்ந்து காத்திருக்கும். பின்: பொத்தான் 2 800 படிகள் சேர்க்கும், 3 மெதுவாக நிறுத்தும், நிலையான வேகத்துக்கு 5 ஐ அழுத்திப் பிடி."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "accel_driver", "params": {"name": "motor", "step": "3", "dir": "4"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "pin_mode", "params": {"pin": "5", "mode": "INPUT_PULLUP"} },
+        { "type": "accel_set_position", "params": {"name": "motor", "pos": "0"} },
+        { "type": "accel_move", "params": {"name": "motor", "steps": "1600"} },
+        { "type": "accel_run_to", "params": {"name": "motor"} },
+        { "type": "accel_speed", "params": {"name": "motor", "v": "300"} }]} }] },
+    { "x": 40, "y": 396, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "button_held", "params": {"pin": "5"} }]}, "slots": {"children": [
+          { "type": "accel_run_speed", "params": {"name": "motor"} }], "else": [
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "button_pressed", "params": {"pin": "2"} }]}, "slots": {"children": [
+            { "type": "accel_move", "params": {"name": "motor", "steps": "800"} }]} },
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "button_pressed", "params": {"pin": "3"} }]}, "slots": {"children": [
+            { "type": "accel_stop", "params": {"name": "motor"} }]} },
+          { "type": "accel_run", "params": {"name": "motor"} }]} },
+        { "type": "every_ms", "params": {"ms": "500"}, "slots": {"children": [
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "accel_running", "params": {"name": "motor"} }]}, "slots": {"children": [
+            { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+              { "type": "accel_position", "params": {"name": "motor"} }]} }]} }]} }]} }] }
+  ]
+}

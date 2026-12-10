@@ -1,0 +1,71 @@
+{
+  "sig": "v1:b68d6c5ffcc204fb27424bef828583016ceb9011c47294df2a625713badff17b",
+  "example": {
+    "title": {
+      "en": "Binary counter on 4 LEDs",
+      "si": "LED 4 ක ද්විමය ගණකය",
+      "ta": "4 LED களில் இரும எண்ணி"
+    },
+    "description": {
+      "en": "Counts 0–15 on LEDs at pins 2–5 using & and <<, and prints what |, ^, ~ and >> do to the number.",
+      "si": "& සහ << භාවිතයෙන් පින් 2–5 LED මත 0–15 ගණන් කර, |, ^, ~ සහ >> අංකයට කරන දේ මුද්‍රණය කරයි.",
+      "ta": "& , << மூலம் பின் 2–5 LED களில் 0–15 எண்ணி, |, ^, ~, >> எண்ணுக்குச் செய்வதை அச்சிடும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"mask": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "array_init", "params": {"type": "int", "name": "leds", "values": "2, 3, 4, 5"} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "for_each", "params": {"item": "p", "array": "leds"}, "slots": {"children": [
+          { "type": "pin_mode", "params": {"pin": "p", "mode": "OUTPUT"} }]} }]} }] },
+    { "x": 40, "y": 354, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "n", "from": "0", "to": "16", "step": "1"}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "mask", "value": "1"} },
+          { "type": "for", "params": {"var": "k", "from": "0", "to": "4", "step": "1"}, "slots": {"children": [
+            { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+              { "type": "logic_neq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "bit_and", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                  { "type": "var_get", "params": {"name": "n"} }], "b": [
+                  { "type": "var_get", "params": {"name": "mask"} }]} }], "b": [
+                { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+              { "type": "digital_write", "params": {"pin": "leds[k]", "value": "HIGH"} }], "else": [
+              { "type": "digital_write", "params": {"pin": "leds[k]", "value": "LOW"} }]} },
+            { "type": "var_assign", "params": {"name": "mask", "value": "x"}, "inputs": {"value": [
+              { "type": "bit_lshift", "params": {"a": "x", "b": "1"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "mask"} }]} }]} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "n"} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "  | 1 = "} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "bit_or", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "n"} }], "b": [
+              { "type": "math_number", "params": {"num": "1"} }]} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "  ^ 15 = "} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "bit_xor", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "n"} }], "b": [
+              { "type": "math_number", "params": {"num": "15"} }]} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "  ~ = "} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "bit_not", "params": {"a": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "n"} }]} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "  >> 1 = "} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "bit_rshift", "params": {"a": "x", "b": "1"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "n"} }]} }]} },
+          { "type": "delay_ms", "params": {"ms": "500"} }]} }]} }] }
+  ]
+}

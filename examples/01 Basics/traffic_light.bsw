@@ -1,0 +1,40 @@
+{
+  "sig": "v1:1f6ec3b416109c8ee15e3807e3d370a87c8e71c801b5ebf37b1364c1d0851f92",
+  "example": {
+    "title": {
+      "en": "Traffic light",
+      "si": "මාර්ග සංඥා ලාම්පුව",
+      "ta": "போக்குவரத்து விளக்கு"
+    },
+    "description": {
+      "en": "Red, yellow and green LEDs on pins 4, 3 and 2 change like a traffic light; yellow blinks three times before red.",
+      "si": "පින් 4, 3, 2 හි රතු, කහ, කොළ LED මාර්ග සංඥාවක් මෙන් මාරු වේ; රතු වීමට පෙර කහ තුන් වරක් දැල්වේ.",
+      "ta": "பின் 4, 3, 2 இல் உள்ள சிவப்பு, மஞ்சள், பச்சை LED கள் போக்குவரத்து விளக்கு போல் மாறும்; சிவப்புக்கு முன் மஞ்சள் மூன்று முறை மின்னும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "3", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "4", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "digital_write", "params": {"pin": "2", "value": "HIGH"}, "comment": "Green" },
+        { "type": "delay_ms", "params": {"ms": "4000"} },
+        { "type": "digital_write", "params": {"pin": "2", "value": "LOW"} },
+        { "type": "repeat", "params": {"times": "3"}, "comment": "Yellow blinks", "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "3", "value": "HIGH"} },
+          { "type": "delay_ms", "params": {"ms": "300"} },
+          { "type": "digital_write", "params": {"pin": "3", "value": "LOW"} },
+          { "type": "delay_ms", "params": {"ms": "300"} }]} },
+        { "type": "digital_write", "params": {"pin": "4", "value": "HIGH"}, "comment": "Red" },
+        { "type": "delay_ms", "params": {"ms": "4000"} },
+        { "type": "digital_write", "params": {"pin": "4", "value": "LOW"} }]} }] }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "sig": "v1:a22f99fa46555db33d2e8afcb834373c421d230dd5e00db8dca3a8efa88eaa57",
+  "example": {
+    "title": {
+      "en": "LED colour from your phone (BLE)",
+      "si": "දුරකථනයෙන් LED වර්ණය (BLE)",
+      "ta": "தொலைபேசியிலிருந்து LED நிறம் (BLE)"
+    },
+    "description": {
+      "en": "Connect a BLE terminal app to 'BlocklySwing LEDs' and send three numbers like 255,0,80 (red, green, blue). 12 LEDs on GPIO 13.",
+      "si": "BLE ටර්මිනල් යෙදුමක් 'BlocklySwing LEDs' වෙත සම්බන්ධ කර 255,0,80 වැනි අංක තුනක් (රතු, කොළ, නිල්) යවන්න. GPIO 13 හි LED 12.",
+      "ta": "BLE டெர்மினல் செயலியை 'BlocklySwing LEDs' உடன் இணைத்து 255,0,80 போன்ற மூன்று எண்களை (சிவப்பு, பச்சை, நீலம்) அனுப்பு. GPIO 13 இல் 12 LED கள்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP32 Dev Module",
+  "fqbn": "esp32:esp32:esp32",
+  "variables": {"red": "int", "green": "int", "blue": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "ble_uart", "params": {"name": "BlocklySwing LEDs"} },
+        { "type": "neo_init", "params": {"count": "12", "pin": "13"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "bt_available", "params": {} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "red", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_number", "params": {} }]} },
+          { "type": "var_assign", "params": {"name": "green", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_number", "params": {} }]} },
+          { "type": "var_assign", "params": {"name": "blue", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_number", "params": {} }]} },
+          { "type": "for", "params": {"var": "i", "from": "0", "to": "12", "step": "1"}, "slots": {"children": [
+            { "type": "neo_set_rgb", "params": {"i": "i", "r": "red", "g": "green", "b": "blue"} }]} },
+          { "type": "neo_show", "params": {} },
+          { "type": "bt_send_line", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "OK"} }]} }]} }]} }] }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "sig": "v1:944ad3a0495560684740c0df587cd7233c8cc973b16129ecb2764a4006c43cf8",
+  "example": {
+    "title": {
+      "en": "Blink without delay",
+      "si": "delay නැතිව දැල්වීම",
+      "ta": "delay இல்லாமல் மின்னல்"
+    },
+    "description": {
+      "en": "Blinks the LED with 'every … ms' instead of delay(), so loop() stays free to do other things at the same time.",
+      "si": "delay() වෙනුවට 'every … ms' භාවිතයෙන් LED දැල්වෙයි, එබැවින් loop() එකට එම අවස්ථාවේම වෙනත් දේ කළ හැක.",
+      "ta": "delay() க்குப் பதிலாக 'every … ms' மூலம் LED மின்னும், எனவே loop() அதே நேரத்தில் வேறு வேலைகளையும் செய்யலாம்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_bool", "params": {"name": "ledOn", "value": "false"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 252, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "every_ms", "params": {"ms": "500"}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "ledOn", "value": "x"}, "inputs": {"value": [
+            { "type": "logic_not", "params": {"a": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "ledOn"} }]} }]} },
+          { "type": "if", "params": {"condition": "ledOn"}, "mutation": {"elseIf": 0, "else": true}, "slots": {"children": [
+            { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} }], "else": [
+            { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} }]} }]} }]} }] }
+  ]
+}

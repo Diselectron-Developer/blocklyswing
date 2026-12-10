@@ -1,0 +1,22 @@
+{
+  "sig": "v1:2610b27e001ea4a082f19c72b472753e31925b084805bf886ca65d764e27db01",
+  "category": "Timing",
+  "color": "#795548",
+  "blocks": [
+    { "type": "delay_ms", "label": "delay({ms})", "shape": "statement",
+      "params": [{"name":"ms","type":"expression","default":"1000","check":"Number"}],
+      "code": "delay({ms});" },
+    { "type": "delay_us", "label": "delayMicroseconds()", "shape": "statement",
+      "params": [{"name":"us","type":"expression","default":"500","check":"Number"}],
+      "code": "delayMicroseconds({us});" },
+    { "type": "every_ms", "label": "every {ms} ms", "shape": "statement", "tooltip": "Runs its blocks every N milliseconds without delay() \u2014 put it in loop()",
+      "params": [{"name":"ms","type":"expression","default":"1000","check":"Number"}],
+      "code": "static unsigned long _t{__id} = 0;\nif (millis() - _t{__id} >= {ms}) {\n  _t{__id} = millis();\n{children}}" },
+    { "type": "millis", "label": "millis()", "shape": "expression", "output": "Number",
+      "params": [],
+      "code": "millis()" },
+    { "type": "micros", "label": "micros()", "shape": "expression", "output": "Number",
+      "params": [],
+      "code": "micros()" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "sig": "v1:48d05c792959222ab71de005b97ecd305843fe47988a7b4d26a46881f3299a93",
+  "example": {
+    "title": {
+      "en": "Draw on the 8x8 matrix",
+      "si": "8x8 matrix එකේ ඇඳීම",
+      "ta": "8x8 மேட்ரிக்ஸில் வரைதல்"
+    },
+    "description": {
+      "en": "Draws your own picture from 8 bytes, fills the rows one by one, then a dot runs across with single LEDs.",
+      "si": "බයිට් 8 කින් ඔබේම පින්තූරයක් ඇඳ, පේළි එකින් එක පුරවා, පසුව තනි LED මඟින් තිතක් හරහා දිව යයි.",
+      "ta": "8 பைட்டுகளிலிருந்து உங்கள் சொந்தப் படத்தை வரைந்து, வரிசைகளை ஒவ்வொன்றாக நிரப்பி, பின் தனி LED களால் ஒரு புள்ளி ஓடும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "mx_init", "params": {"din": "12", "clk": "11", "cs": "10"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "mx_draw", "params": {"rows": "0x18, 0x3C, 0x7E, 0xDB, 0xFF, 0x24, 0x5A, 0xA5"} },
+        { "type": "delay_ms", "params": {"ms": "1500"} },
+        { "type": "mx_clear", "params": {} },
+        { "type": "for", "params": {"var": "r", "from": "0", "to": "8", "step": "1"}, "slots": {"children": [
+          { "type": "mx_row", "params": {"row": "r", "bits": "0xFF"} },
+          { "type": "delay_ms", "params": {"ms": "100"} }]} },
+        { "type": "mx_clear", "params": {} },
+        { "type": "for", "params": {"var": "c", "from": "0", "to": "8", "step": "1"}, "slots": {"children": [
+          { "type": "mx_led", "params": {"row": "3", "col": "c", "on": "true"} },
+          { "type": "delay_ms", "params": {"ms": "100"} },
+          { "type": "mx_led", "params": {"row": "3", "col": "c", "on": "false"} }]} }]} }] }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "sig": "v1:7ab35bc90164b3573ac31839427baf52074b6ad70b44b4d36159105a3403cf44",
+  "example": {
+    "title": {
+      "en": "Colour chase",
+      "si": "වර්ණ පන්තිය",
+      "ta": "வண்ண துரத்தல்"
+    },
+    "description": {
+      "en": "One bright orange LED runs along the strip on pin 6, with a dim tail behind it.",
+      "si": "පින් 6 පටිය දිගේ දීප්තිමත් තැඹිලි LED එකක් අඳුරු වලිගයක් සමඟ දිව යයි.",
+      "ta": "பின் 6 பட்டையில் ஒரு பிரகாசமான ஆரஞ்சு LED மங்கலான வாலுடன் ஓடும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "neo_init", "params": {"count": "8", "pin": "6"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "i", "from": "0", "to": "8", "step": "1"}, "slots": {"children": [
+          { "type": "neo_clear", "params": {} },
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "i"} }], "b": [
+              { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+            { "type": "neo_set_colour", "params": {"i": "i - 1", "c": "0x201000"} }]} },
+          { "type": "neo_set_rgb", "params": {"i": "i", "r": "255", "g": "90", "b": "0"} },
+          { "type": "neo_show", "params": {} },
+          { "type": "delay_ms", "params": {"ms": "80"} }]} }]} }] }
+  ]
+}

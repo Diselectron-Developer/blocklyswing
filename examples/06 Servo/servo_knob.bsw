@@ -1,0 +1,41 @@
+{
+  "sig": "v1:356d8d886e009fc4d2bd1bdd5865f5e7112ace782398a1b96546807b382d8ddd",
+  "example": {
+    "title": {
+      "en": "Servo follows a knob",
+      "si": "සර්වෝව නොබය අනුගමනය කරයි",
+      "ta": "சர்வோ குமிழைப் பின்தொடரும்"
+    },
+    "description": {
+      "en": "A potentiometer on A0 sets the servo angle on pin 9. The button on pin 2 lets the servo go limp (detach); pin 3 takes control again.",
+      "si": "A0 හි විභවමානය පින් 9 සර්වෝ කෝණය සකසයි. පින් 2 බොත්තම සර්වෝව නිදහස් කරයි (detach); පින් 3 නැවත පාලනය ගනී.",
+      "ta": "A0 இல் உள்ள மின்னழுத்தமானி பின் 9 சர்வோவின் கோணத்தை அமைக்கும். பின் 2 பொத்தான் சர்வோவை விடுவிக்கும் (detach); பின் 3 மீண்டும் கட்டுப்படுத்தும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "pin_mode", "params": {"pin": "3", "mode": "INPUT_PULLUP"} },
+        { "type": "servo_attach", "params": {"name": "myServo", "pin": "9"} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "servo_write", "params": {"name": "myServo", "angle": "x"}, "inputs": {"angle": [
+          { "type": "math_map", "params": {"val": "x", "in1": "0", "in2": "1023", "out1": "0", "out2": "180"}, "inputs": {"val": [
+            { "type": "analog_read", "params": {"pin": "A0"} }]} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "servo_read", "params": {"name": "myServo"} }]} },
+        { "type": "if", "params": {"condition": "x", "condition1": "x"}, "mutation": {"elseIf": 1, "else": false}, "inputs": {"condition": [
+          { "type": "button_pressed", "params": {"pin": "2"} }], "condition1": [
+          { "type": "button_pressed", "params": {"pin": "3"} }]}, "slots": {"children": [
+          { "type": "servo_detach", "params": {"name": "myServo"} }], "do1": [
+          { "type": "servo_attach", "params": {"name": "myServo", "pin": "9"} }]} },
+        { "type": "delay_ms", "params": {"ms": "20"} }]} }] }
+  ]
+}

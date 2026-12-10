@@ -1,0 +1,65 @@
+# BlocklySwing - Blockly-style visual block editor for Arduino.
+# Copyright 2026 the BlocklySwing authors. Developed by Saliya Ruchiranga.
+# Sponsored by digimetz (https://digimetz.com).
+# Licensed under the Apache License, Version 2.0; see the LICENSE and NOTICE files.
+#
+# The words of the promo video (PromoPlay). Change any line after the =.
+# A line starting with * shows in the accent colour. Empty = the built-in words.
+
+# Opening
+hook1 = What if you could program an Arduino...
+hook2 = ...without typing a single line of code?
+blocks = Snap blocks together!
+
+# Building Blink
+build = Drag blocks from the palette
+build2 = setup, loop, pins, delays: the same ideas as Arduino code
+code = The Arduino code writes itself
+code2 = On the right, always up to date: copy it or save the .ino
+
+# A typo caught
+help = Mistakes are caught before you compile
+help2 = "ledon" isn't declared: did you mean "ledOn"?
+fix = Fixed with one click
+fix2 = Missing setup blocks and libraries get the same help
+
+# Compile and upload
+upload = One click to compile and upload
+upload2 = With a progress bar and clear messages
+
+# Examples
+examples = Ready-made examples for every block
+examples2 = Small, one idea each, in English, Sinhala and Tamil
+
+# Hardware (quick cuts)
+steppers = Motors and steppers
+steppers2 = L298N, TB6612, DRV8833, A4988, AccelStepper
+bluetooth = Bluetooth and WiFi
+bluetooth2 = HC-05, ESP32 Bluetooth and BLE, web pages
+displays = Displays
+displays2 = OLED, LCD, LED matrices, NeoPixels
+eyes = Robot eyes and sounds
+eyes2 = 16x8 eyes, buzzer melodies, sound effects
+otto = Otto DIY robot
+otto2 = Walk, dance, sing, LED mouth, calibration
+
+# Block Editor
+editor = Make your own blocks
+editor2 = Label, fields and code: no JSON, saved in your library
+editor3 = ...and it's in the palette, ready to use
+
+# Flowchart and languages
+flow = Every sketch as a flowchart
+flow2 = Export it as an image or a PDF for your notes
+sinhala = English · සිංහල · தமிழ்
+sinhala2 = සිංහල
+tamil = English · සිංහල · தமிழ்
+tamil2 = தமிழ்
+
+# End card
+end1 = BlocklySwing
+end2 = Arduino programming with blocks
+end3 = *Free and open source
+end4 = github.com/stark9000/blocklyswing
+end5 = *Sponsored by digimetz
+end6 = digimetz.com

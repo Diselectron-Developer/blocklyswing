@@ -1,0 +1,22 @@
+{
+  "sig": "v1:40c3b0c52200d7b908e3cb411d307f9053665f89436b237497eeb3c6902b0133",
+  "category": "Serial",
+  "color": "#8BC34A",
+  "blocks": [
+    { "type": "serial_begin", "label": "Serial.begin()", "shape": "statement",
+      "params": [{"name":"baud","type":"dropdown","default":"9600","options":["9600","19200","38400","57600","115200"]}],
+      "code": "Serial.begin({baud});" },
+    { "type": "serial_print", "label": "Serial.print()", "shape": "statement",
+      "params": [{"name":"value","type":"expression","default":"x"}],
+      "code": "Serial.print({value});" },
+    { "type": "serial_println", "label": "Serial.println()", "shape": "statement",
+      "params": [{"name":"value","type":"expression","default":"x"}],
+      "code": "Serial.println({value});" },
+    { "type": "serial_read", "label": "Serial.read()", "shape": "expression", "output": "Number",
+      "params": [],
+      "code": "Serial.read()" },
+    { "type": "serial_available", "label": "Serial.available()", "shape": "expression", "output": "Number",
+      "params": [],
+      "code": "Serial.available()" }
+  ]
+}

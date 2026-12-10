@@ -1,0 +1,37 @@
+{
+  "sig": "v1:7f2ed46500afbd62917c65c2971185213dc81db19113476a456a08dff3027cc1",
+  "example": {
+    "title": {
+      "en": "Rainbow",
+      "si": "දේදුන්න",
+      "ta": "வானவில்"
+    },
+    "description": {
+      "en": "An 8-LED WS2812 strip on pin 6 shows a moving rainbow, using 'colour from hue'.",
+      "si": "පින් 6 හි LED 8 WS2812 පටිය 'colour from hue' භාවිතයෙන් චලනය වන දේදුන්නක් පෙන්වයි.",
+      "ta": "பின் 6 இல் உள்ள 8-LED WS2812 பட்டை 'colour from hue' மூலம் நகரும் வானவில்லைக் காட்டும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_int", "params": {"name": "offset", "value": "0"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "neo_init", "params": {"count": "8", "pin": "6"} },
+        { "type": "neo_brightness", "params": {"b": "40"} }]} }] },
+    { "x": 40, "y": 286, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "i", "from": "0", "to": "8", "step": "1"}, "inputs": {"to": [
+          { "type": "neo_count", "params": {} }]}, "slots": {"children": [
+          { "type": "neo_set_value", "params": {"i": "i", "c": "x"}, "inputs": {"c": [
+            { "type": "neo_hue", "params": {"hue": "(i * 32 + offset) % 256"} }]} }]} },
+        { "type": "neo_show", "params": {} },
+        { "type": "var_change", "params": {"name": "offset", "delta": "3"} },
+        { "type": "delay_ms", "params": {"ms": "20"} }]} }] }
+  ]
+}

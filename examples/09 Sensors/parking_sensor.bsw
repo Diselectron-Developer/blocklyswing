@@ -1,0 +1,46 @@
+{
+  "sig": "v1:884a02d29201b195688ffe405df585b41f1135b6cdee2d0661995f3e5ec0d333",
+  "example": {
+    "title": {
+      "en": "Parking sensor",
+      "si": "වාහන නැවැත්වීමේ සංවේදකය",
+      "ta": "நிறுத்த உணரி"
+    },
+    "description": {
+      "en": "An HC-SR04 (TRIG 9, ECHO 10) and a buzzer on pin 8: the closer something is, the faster it beeps.",
+      "si": "HC-SR04 (TRIG 9, ECHO 10) සහ පින් 8 බසරය: යමක් ළං වන තරමට ශබ්දය වේගවත් වේ.",
+      "ta": "HC-SR04 (TRIG 9, ECHO 10), பின் 8 பஸர்: பொருள் நெருங்க நெருங்க ஒலி வேகமாகும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"cm": "long"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "cm", "value": "x"}, "inputs": {"value": [
+          { "type": "ultrasonic", "params": {"pin": "9", "echo": "10"} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "var_get", "params": {"name": "cm"} }]} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "logic_and", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cm"} }], "b": [
+              { "type": "math_number", "params": {"num": "0"} }]} }], "b": [
+            { "type": "logic_lt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cm"} }], "b": [
+              { "type": "math_number", "params": {"num": "60"} }]} }]} }]}, "slots": {"children": [
+          { "type": "tone_ms", "params": {"pin": "8", "freq": "1000", "ms": "60"} },
+          { "type": "delay_ms", "params": {"ms": "x"}, "inputs": {"ms": [
+            { "type": "math_mul", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cm"} }], "b": [
+              { "type": "math_number", "params": {"num": "8"} }]} }]} }], "else": [
+          { "type": "delay_ms", "params": {"ms": "200"} }]} }]} }] }
+  ]
+}

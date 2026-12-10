@@ -1,0 +1,35 @@
+{
+  "sig": "v1:99e1d94915ad3119c0b493a3fe55c5b7e9c52684b01fc9ee96914019774e238e",
+  "example": {
+    "title": {
+      "en": "28BYJ-48 stepper: steps and degrees",
+      "si": "28BYJ-48 ස්ටෙපර්: පියවර සහ අංශක",
+      "ta": "28BYJ-48 ஸ்டெப்பர்: படிகள், கோணங்கள்"
+    },
+    "description": {
+      "en": "A 28BYJ-48 on a ULN2003 board (IN1–IN4 on 8–11) turns a quarter turn, goes back 512 steps, then turns slowly the other way.",
+      "si": "ULN2003 බෝඩයක 28BYJ-48 (IN1–IN4 8–11 මත) හතරෙන් එකක් කැරකී, පියවර 512 ක් ආපසු ගොස්, පසුව සෙමින් අනෙක් පැත්තට කැරකේ.",
+      "ta": "ULN2003 பலகையில் 28BYJ-48 (IN1–IN4 8–11 இல்) கால் சுற்று திரும்பி, 512 படிகள் பின்வாங்கி, பின் மெதுவாக எதிர்த்திசையில் திரும்பும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "stepper_init", "params": {"name": "stepper", "steps": "2048", "p1": "8", "p2": "9", "p3": "10", "p4": "11"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "stepper_speed", "params": {"name": "stepper", "rpm": "12"} },
+        { "type": "stepper_turn", "params": {"name": "stepper", "deg": "90"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "stepper_step", "params": {"name": "stepper", "steps": "-512"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "stepper_speed", "params": {"name": "stepper", "rpm": "4"} },
+        { "type": "stepper_turn", "params": {"name": "stepper", "deg": "-180"} },
+        { "type": "delay_ms", "params": {"ms": "1000"} }]} }] }
+  ]
+}

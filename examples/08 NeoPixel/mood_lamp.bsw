@@ -1,0 +1,37 @@
+{
+  "sig": "v1:8eb5d60015dcb07b1294ff37161d9a237f9b52ef39ef2b7c7fca9cc493d794d8",
+  "example": {
+    "title": {
+      "en": "Mood lamp",
+      "si": "මනෝභාව ලාම්පුව",
+      "ta": "மனநிலை விளக்கு"
+    },
+    "description": {
+      "en": "A potentiometer on A0 sets the brightness; hold the button on pin 2 for cool blue instead of warm orange.",
+      "si": "A0 හි විභවමානය දීප්තිය සකසයි; උණුසුම් තැඹිලි වෙනුවට සිසිල් නිල් සඳහා පින් 2 බොත්තම ඔබාගෙන සිටින්න.",
+      "ta": "A0 மின்னழுத்தமானி ஒளிர்வை அமைக்கும்; சூடான ஆரஞ்சுக்குப் பதில் குளிர் நீலத்துக்கு பின் 2 பொத்தானை அழுத்திப் பிடி."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "neo_init", "params": {"count": "8", "pin": "6"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "neo_brightness", "params": {"b": "x"}, "inputs": {"b": [
+          { "type": "math_map", "params": {"val": "x", "in1": "0", "in2": "1023", "out1": "5", "out2": "255"}, "inputs": {"val": [
+            { "type": "analog_read", "params": {"pin": "A0"} }]} }]} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "button_held", "params": {"pin": "2"} }]}, "slots": {"children": [
+          { "type": "neo_fill", "params": {"c": "0x00AAFF"} }], "else": [
+          { "type": "neo_fill", "params": {"c": "0xFF6A00"} }]} },
+        { "type": "neo_show", "params": {} },
+        { "type": "delay_ms", "params": {"ms": "30"} }]} }] }
+  ]
+}

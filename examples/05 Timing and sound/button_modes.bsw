@@ -1,0 +1,53 @@
+{
+  "sig": "v1:b58befd4851961a92523d7207b08358e55dd151ec26c9ccb9aa4d260fe3a67f6",
+  "example": {
+    "title": {
+      "en": "Button changes the mode",
+      "si": "බොත්තමෙන් ක්‍රමය මාරු කිරීම",
+      "ta": "பொத்தான் முறையை மாற்றும்"
+    },
+    "description": {
+      "en": "Each press of the button on pin 2 (counted by an interrupt) switches the LED on pin 13 between blinking and steady. Ten presses print a message.",
+      "si": "පින් 2 බොත්තමේ සෑම එබීමක්ම (බාධකයකින් ගණන් කරයි) පින් 13 LED දැල්වීම සහ නොකඩවා දැල්වීම අතර මාරු කරයි. එබීම් දහයකට පණිවිඩයක්.",
+      "ta": "பின் 2 பொத்தானின் ஒவ்வொரு அழுத்தமும் (interrupt எண்ணும்) பின் 13 LED ஐ மின்னுதல், நிலையாக எரிதல் இடையே மாற்றும். பத்து அழுத்தங்களுக்கு செய்தி."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"mode": "int", "presses": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "pin_mode", "params": {"pin": "13", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "attach_interrupt", "params": {"pin": "2", "mode": "FALLING", "isr": "onPress"} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "every_ms", "params": {"ms": "500"}, "slots": {"children": [
+          { "type": "switch", "params": {"value": "x", "case1": "0", "case2": "1"}, "mutation": {"cases": 2, "default": false}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "mode"} }]}, "slots": {"case1": [
+            { "type": "digital_write", "params": {"pin": "13", "value": "HIGH"} },
+            { "type": "delay_ms", "params": {"ms": "100"} },
+            { "type": "digital_write", "params": {"pin": "13", "value": "LOW"} }], "case2": [
+            { "type": "digital_write", "params": {"pin": "13", "value": "HIGH"} }]} }]} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "presses"} }], "b": [
+            { "type": "math_number", "params": {"num": "9"} }]} }]}, "slots": {"children": [
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "Ten presses!"} }]} },
+          { "type": "var_assign", "params": {"name": "presses", "value": "0"} }]} }]} }] },
+    { "x": 600, "y": 30, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "onPress", "params": ""}, "slots": {"children": [
+        { "type": "var_increment", "params": {"name": "presses"} },
+        { "type": "var_change", "params": {"name": "mode", "delta": "1"} },
+        { "type": "var_assign", "params": {"name": "mode", "value": "x"}, "inputs": {"value": [
+          { "type": "math_mod", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "mode"} }], "b": [
+            { "type": "math_number", "params": {"num": "2"} }]} }]} }]} }] }
+  ]
+}

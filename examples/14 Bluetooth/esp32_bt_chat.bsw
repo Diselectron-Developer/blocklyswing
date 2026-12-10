@@ -1,0 +1,53 @@
+{
+  "sig": "v1:2988ba950f1bfb885dfbf796c2bd10313b107e0bd39a51291c84207f3fa09bd3",
+  "example": {
+    "title": {
+      "en": "Chat with the ESP32 (classic Bluetooth)",
+      "si": "ESP32 සමඟ කතාබහ (classic Bluetooth)",
+      "ta": "ESP32 உடன் உரையாடல் (classic Bluetooth)"
+    },
+    "description": {
+      "en": "Pair with 'BlocklySwing' and send lines from a Bluetooth terminal app: the ESP32 answers with what it got and its length, and reports its uptime every 5 s while connected. Original ESP32 only; Android only.",
+      "si": "'BlocklySwing' සමඟ යුගල කර Bluetooth ටර්මිනල් යෙදුමකින් පේළි යවන්න: ESP32 ලැබුණු දේ සහ එහි දිග සමඟ පිළිතුරු දී, සම්බන්ධව සිටින විට තත්පර 5 කට වරක් ක්‍රියාකාලය වාර්තා කරයි. මුල් ESP32 සහ Android පමණි.",
+      "ta": "'BlocklySwing' உடன் இணைத்து Bluetooth டெர்மினலிலிருந்து வரிகளை அனுப்பு: ESP32 பெற்றதையும் அதன் நீளத்தையும் பதிலளித்து, இணைந்திருக்கும்போது 5 வினாடிக்கு ஒருமுறை இயக்க நேரத்தைத் தெரிவிக்கும். அசல் ESP32, Android மட்டும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP32 Dev Module",
+  "fqbn": "esp32:esp32:esp32",
+  "variables": {"line": "String"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "bt_esp32", "params": {"name": "BlocklySwing"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "bt_available", "params": {} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "line", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_line", "params": {} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "line"} }]} },
+          { "type": "bt_send", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "You said: "} }]} },
+          { "type": "bt_send_line", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "line"} }]} },
+          { "type": "bt_send_line", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "text", "params": {"text": "Length: "} }], "b": [
+              { "type": "text_length", "params": {"s": "x"}, "inputs": {"s": [
+                { "type": "var_get", "params": {"name": "line"} }]} }]} }]} }]} },
+        { "type": "every_ms", "params": {"ms": "5000"}, "slots": {"children": [
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "bt_connected", "params": {} }]}, "slots": {"children": [
+            { "type": "bt_send_line", "params": {"value": "x"}, "inputs": {"value": [
+              { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "text", "params": {"text": "Up for (s): "} }], "b": [
+                { "type": "math_div", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                  { "type": "millis", "params": {} }], "b": [
+                  { "type": "math_number", "params": {"num": "1000"} }]} }]} }]} }]} }]} }]} }] }
+  ]
+}

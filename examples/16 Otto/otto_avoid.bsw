@@ -1,0 +1,39 @@
+{
+  "sig": "v1:52c084cb29714a237492a5fb61387c069966608723f1731aed00d8e4a68332e7",
+  "example": {
+    "title": {
+      "en": "Otto avoids obstacles",
+      "si": "Otto බාධක මඟහරියි",
+      "ta": "Otto தடைகளைத் தவிர்க்கும்"
+    },
+    "description": {
+      "en": "Otto walks forward; when its ultrasonic eyes (TRIG 8, ECHO 9) see something closer than 15 cm, it is surprised, steps back and turns right.",
+      "si": "Otto ඉදිරියට ඇවිදියි; එහි අතිධ්වනික ඇස් (TRIG 8, ECHO 9) cm 15 කට වඩා ළඟින් යමක් දුටු විට, පුදුම වී, පසුපසට ගොස් දකුණට හැරේ.",
+      "ta": "Otto முன்னால் நடக்கும்; அதன் மீயொலிக் கண்கள் (TRIG 8, ECHO 9) 15 cm க்குள் ஏதாவது கண்டால், வியந்து, பின்னால் சென்று வலம் திரும்பும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Otto DIY (Nano)",
+  "fqbn": "arduino:avr:nano:cpu=atmega328",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "otto_init", "params": {"yll": "2", "ylr": "3", "yfl": "4", "yfr": "5", "buzz": "13"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "logic_and", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "otto_distance", "params": {"trig": "8", "echo": "9"} }], "b": [
+              { "type": "math_number", "params": {"num": "0"} }]} }], "b": [
+            { "type": "logic_lt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "otto_distance", "params": {"trig": "8", "echo": "9"} }], "b": [
+              { "type": "math_number", "params": {"num": "15"} }]} }]} }]}, "slots": {"children": [
+          { "type": "otto_sing", "params": {"song": "S_surprise"} },
+          { "type": "otto_walk", "params": {"steps": "2", "speed": "1000", "dir": "-1"} },
+          { "type": "otto_turn", "params": {"steps": "3", "speed": "1000", "dir": "-1"} }], "else": [
+          { "type": "otto_walk", "params": {"steps": "1", "speed": "1000", "dir": "1"} }]} }]} }] }
+  ]
+}

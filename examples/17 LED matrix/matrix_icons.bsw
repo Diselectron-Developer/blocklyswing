@@ -1,0 +1,43 @@
+{
+  "sig": "v1:32ffcfb2effdaf4d59765601eccf3c138b5c8aed1f54b8d89db80f30c352aa48",
+  "example": {
+    "title": {
+      "en": "8x8 matrix pictures",
+      "si": "8x8 matrix පින්තූර",
+      "ta": "8x8 மேட்ரிக்ஸ் படங்கள்"
+    },
+    "description": {
+      "en": "A MAX7219 8x8 matrix (DIN 12, CLK 11, CS 10) shows a heart, a smile, arrows and a tick, getting brighter. Needs the LedControl library (offered for install).",
+      "si": "MAX7219 8x8 matrix එකක් (DIN 12, CLK 11, CS 10) හදවතක්, සිනහවක්, ඊතල සහ හරි ලකුණක් දීප්තිය වැඩි කරමින් පෙන්වයි. LedControl පුස්තකාලය අවශ්‍යයි (ස්ථාපනයට ඉදිරිපත් කරයි).",
+      "ta": "MAX7219 8x8 மேட்ரிக்ஸ் (DIN 12, CLK 11, CS 10) இதயம், புன்னகை, அம்புகள், சரி குறியை ஒளிர்வு கூட்டிக் காட்டும். LedControl நூலகம் தேவை (நிறுவ முன்வரும்)."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "mx_init", "params": {"din": "12", "clk": "11", "cs": "10"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "b", "from": "1", "to": "16", "step": "7"}, "slots": {"children": [
+          { "type": "mx_brightness", "params": {"b": "b"} },
+          { "type": "mx_icon", "params": {"icon": "heart"} },
+          { "type": "delay_ms", "params": {"ms": "600"} },
+          { "type": "mx_icon", "params": {"icon": "smile"} },
+          { "type": "delay_ms", "params": {"ms": "600"} },
+          { "type": "mx_icon", "params": {"icon": "up"} },
+          { "type": "delay_ms", "params": {"ms": "300"} },
+          { "type": "mx_icon", "params": {"icon": "right"} },
+          { "type": "delay_ms", "params": {"ms": "300"} },
+          { "type": "mx_icon", "params": {"icon": "down"} },
+          { "type": "delay_ms", "params": {"ms": "300"} },
+          { "type": "mx_icon", "params": {"icon": "left"} },
+          { "type": "delay_ms", "params": {"ms": "300"} },
+          { "type": "mx_icon", "params": {"icon": "check"} },
+          { "type": "delay_ms", "params": {"ms": "600"} }]} }]} }] }
+  ]
+}

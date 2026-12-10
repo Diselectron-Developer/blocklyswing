@@ -1,0 +1,25 @@
+{
+  "sig": "v1:f5f4021d4809268025ccb72816030ea6bb8d309fb78aabc8745f45b5ecfb4bfa",
+  "category": "Bitwise",
+  "color": "#607D8B",
+  "blocks": [
+    { "type": "bit_and", "label": "{a} & {b}", "shape": "expression", "output": "Number",
+      "params": [{"name":"a","type":"expression","default":"x","check":"Number"},{"name":"b","type":"expression","default":"0xFF","check":"Number"}],
+      "code": "({a} & {b})" },
+    { "type": "bit_or", "label": "{a} | {b}", "shape": "expression", "output": "Number",
+      "params": [{"name":"a","type":"expression","default":"x","check":"Number"},{"name":"b","type":"expression","default":"0x01","check":"Number"}],
+      "code": "({a} | {b})" },
+    { "type": "bit_xor", "label": "{a} ^ {b}", "shape": "expression", "output": "Number",
+      "params": [{"name":"a","type":"expression","default":"x","check":"Number"},{"name":"b","type":"expression","default":"0xFF","check":"Number"}],
+      "code": "({a} ^ {b})" },
+    { "type": "bit_lshift", "label": "{a} << {b}", "shape": "expression", "output": "Number",
+      "params": [{"name":"a","type":"expression","default":"x","check":"Number"},{"name":"b","type":"number","default":"1"}],
+      "code": "({a} << {b})" },
+    { "type": "bit_rshift", "label": "{a} >> {b}", "shape": "expression", "output": "Number",
+      "params": [{"name":"a","type":"expression","default":"x","check":"Number"},{"name":"b","type":"number","default":"1"}],
+      "code": "({a} >> {b})" },
+    { "type": "bit_not", "label": "~{a}", "shape": "expression", "output": "Number",
+      "params": [{"name":"a","type":"expression","default":"x","check":"Number"}],
+      "code": "(~{a})" }
+  ]
+}

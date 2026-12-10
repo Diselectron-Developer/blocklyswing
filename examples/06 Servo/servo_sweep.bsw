@@ -1,0 +1,36 @@
+{
+  "sig": "v1:0a9b1b8f63257ce77deabca64da2e69c38ca699db67aafef04be5c530a606091",
+  "example": {
+    "title": {
+      "en": "Servo sweep",
+      "si": "සර්වෝ පැද්දීම",
+      "ta": "சர்வோ அசைவு"
+    },
+    "description": {
+      "en": "A servo on pin 9 sweeps from 0° to 180° and back.",
+      "si": "පින් 9 හි සර්වෝව 0° සිට 180° දක්වා සහ ආපසු පැද්දේ.",
+      "ta": "பின் 9 இல் உள்ள சர்வோ 0° முதல் 180° வரை சென்று திரும்பும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "servo_attach", "params": {"name": "myServo", "pin": "9"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "a", "from": "0", "to": "181", "step": "2"}, "slots": {"children": [
+          { "type": "servo_write", "params": {"name": "myServo", "angle": "a"} },
+          { "type": "delay_ms", "params": {"ms": "15"} }]} },
+        { "type": "for", "params": {"var": "a", "from": "0", "to": "181", "step": "2"}, "slots": {"children": [
+          { "type": "servo_write", "params": {"name": "myServo", "angle": "x"}, "inputs": {"angle": [
+            { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_number", "params": {"num": "180"} }], "b": [
+              { "type": "var_get", "params": {"name": "a"} }]} }]} },
+          { "type": "delay_ms", "params": {"ms": "15"} }]} }]} }] }
+  ]
+}

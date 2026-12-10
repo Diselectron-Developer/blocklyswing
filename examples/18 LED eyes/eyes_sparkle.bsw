@@ -1,0 +1,37 @@
+{
+  "sig": "v1:6eb99abe9c43f0f5409330b39d25467814b20a335b9ffe03a2536501c307f2f4",
+  "example": {
+    "title": {
+      "en": "Sparkles on the 16x8 matrix",
+      "si": "16x8 matrix එකේ දිලිසීම්",
+      "ta": "16x8 மேட்ரிக்ஸில் மின்னல்கள்"
+    },
+    "description": {
+      "en": "Random LEDs light up and go out; every few seconds the screen is cleared.",
+      "si": "අහඹු LED දැල්වී නිවී යයි; තත්පර කිහිපයකට වරක් තිරය හිස් කෙරේ.",
+      "ta": "சீரற்ற LED கள் எரிந்து அணையும்; சில வினாடிக்கு ஒருமுறை திரை துடைக்கப்படும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "eyes_init", "params": {"addr": "0x70", "rot": "1"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "eyes_pixel", "params": {"x": "x", "y": "x", "on": "true"}, "inputs": {"x": [
+          { "type": "math_random", "params": {"lo": "0", "hi": "16"} }], "y": [
+          { "type": "math_random", "params": {"lo": "0", "hi": "8"} }]} },
+        { "type": "eyes_pixel", "params": {"x": "x", "y": "x", "on": "false"}, "inputs": {"x": [
+          { "type": "math_random", "params": {"lo": "0", "hi": "16"} }], "y": [
+          { "type": "math_random", "params": {"lo": "0", "hi": "8"} }]} },
+        { "type": "eyes_show", "params": {} },
+        { "type": "delay_ms", "params": {"ms": "40"} },
+        { "type": "every_ms", "params": {"ms": "4000"}, "slots": {"children": [
+          { "type": "eyes_clear", "params": {} }]} }]} }] }
+  ]
+}

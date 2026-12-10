@@ -1,0 +1,41 @@
+{
+  "sig": "v1:462c85603b7f05ed386aa59e49822b359c900cae302ebc062ee87493346b9a6f",
+  "example": {
+    "title": {
+      "en": "Otto's other moves and sounds",
+      "si": "Otto ගේ තවත් චලන සහ ශබ්ද",
+      "ta": "Otto வின் மற்ற அசைவுகள், ஒலிகள்"
+    },
+    "description": {
+      "en": "Bends, shakes a leg, moves all four servos to chosen angles, plays tones and a sliding sound, then rests its servos.",
+      "si": "නැමී, කකුලක් සොලවා, සර්වෝ හතරම තෝරාගත් කෝණවලට ගෙන ගොස්, ස්වර සහ ලිස්සන ශබ්දයක් වාදනය කර, සර්වෝවලට විවේක දෙයි.",
+      "ta": "வளைந்து, காலை ஆட்டி, நான்கு சர்வோக்களையும் தேர்ந்த கோணங்களுக்கு நகர்த்தி, ஒலிகளையும் வழுக்கும் ஒலியையும் இசைத்து, சர்வோக்களுக்கு ஓய்வு தரும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Otto DIY (Nano)",
+  "fqbn": "arduino:avr:nano:cpu=atmega328",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "otto_init", "params": {"yll": "2", "ylr": "3", "yfl": "4", "yfr": "5", "buzz": "13"} },
+        { "type": "otto_home", "params": {} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "otto_bend", "params": {"dir": "1", "steps": "1", "speed": "1400"} },
+        { "type": "otto_bend", "params": {"dir": "-1", "steps": "1", "speed": "1400"} },
+        { "type": "otto_shake_leg", "params": {"dir": "-1", "steps": "2", "speed": "1500"} },
+        { "type": "otto_servos", "params": {"yl": "60", "yr": "120", "rl": "90", "rr": "90", "ms": "600"} },
+        { "type": "delay_ms", "params": {"ms": "300"} },
+        { "type": "otto_servos", "params": {"yl": "90", "yr": "90", "rl": "70", "rr": "110", "ms": "600"} },
+        { "type": "otto_tone", "params": {"hz": "523", "ms": "150", "pause": "30"} },
+        { "type": "otto_tone", "params": {"hz": "784", "ms": "250", "pause": "30"} },
+        { "type": "otto_slide_tone", "params": {"from": "400", "to": "1500", "factor": "1.03", "ms": "8", "pause": "1"} },
+        { "type": "otto_home", "params": {} },
+        { "type": "otto_servo_power", "params": {"state": "detach"} },
+        { "type": "delay_ms", "params": {"ms": "3000"} },
+        { "type": "otto_servo_power", "params": {"state": "attach"} }]} }] }
+  ]
+}

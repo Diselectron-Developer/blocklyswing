@@ -1,0 +1,62 @@
+{
+  "sig": "v1:a1ab74b27a46c269873a13b76ccb87731f647d34cdacd26da1362636b7e61225",
+  "example": {
+    "title": {
+      "en": "Smoothing with an array and a function",
+      "si": "අරාවක් සහ ශ්‍රිතයක් සමඟ සුමට කිරීම",
+      "ta": "அணி, செயல்கூறு மூலம் சீராக்கல்"
+    },
+    "description": {
+      "en": "Keeps the last 8 readings of A0 in an array; a function returns their average. Another function prints it.",
+      "si": "A0 හි අවසාන කියවීම් 8 අරාවක තබා ගනී; ශ්‍රිතයක් ඒවායේ සාමාන්‍යය ලබා දෙයි. තවත් ශ්‍රිතයක් එය මුද්‍රණය කරයි.",
+      "ta": "A0 இன் கடைசி 8 அளவீடுகளை அணியில் வைத்திருக்கும்; ஒரு செயல்கூறு சராசரியைத் தரும். இன்னொன்று அதை அச்சிடும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "array_declare", "params": {"type": "int", "name": "readings", "size": "8"} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "var_int", "params": {"name": "slot", "value": "0"} }] },
+    { "x": 40, "y": 252, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} }]} }] },
+    { "x": 40, "y": 380, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "array_set", "params": {"name": "readings", "index": "slot", "value": "x"}, "inputs": {"value": [
+          { "type": "analog_read", "params": {"pin": "A0"} }]} },
+        { "type": "var_assign", "params": {"name": "slot", "value": "x"}, "inputs": {"value": [
+          { "type": "math_mod", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "slot"} }], "b": [
+              { "type": "math_number", "params": {"num": "1"} }]} }], "b": [
+            { "type": "math_number", "params": {"num": "8"} }]} }]} },
+        { "type": "func_call", "params": {"name": "report", "args": ""} },
+        { "type": "delay_ms", "params": {"ms": "250"} }]} }] },
+    { "x": 600, "y": 30, "blocks": [
+      { "type": "func_def", "params": {"rtype": "int", "name": "average", "params": ""}, "slots": {"children": [
+        { "type": "var_int", "params": {"name": "total", "value": "0"} },
+        { "type": "for", "params": {"var": "i", "from": "0", "to": "8", "step": "1"}, "slots": {"children": [
+          { "type": "var_change", "params": {"name": "total", "delta": "x"}, "inputs": {"delta": [
+            { "type": "array_get", "params": {"name": "readings", "index": "i"} }]} }]} },
+        { "type": "return", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_div", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "total"} }], "b": [
+            { "type": "math_number", "params": {"num": "8"} }]} }]} }]} }] },
+    { "x": 600, "y": 396, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "report", "params": ""}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_lt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "func_call_value", "params": {"name": "average", "args": ""} }], "b": [
+            { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+          { "type": "return_void", "params": {} }]} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Average: "} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "func_call_value", "params": {"name": "average", "args": ""} }]} }]} }] }
+  ]
+}

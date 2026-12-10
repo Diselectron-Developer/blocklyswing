@@ -1,0 +1,37 @@
+{
+  "sig": "v1:d1501f3cf150acd5f883b6e9cbf4803ed9e2e3c33d0c831069188dde876ed749",
+  "example": {
+    "title": {
+      "en": "Read a pin into a variable",
+      "si": "පින් එකක් විචල්‍යයකට කියවීම",
+      "ta": "பின்னை மாறியில் படித்தல்"
+    },
+    "description": {
+      "en": "'digitalRead into' stores the button on pin 2 in a variable; the sketch prints only when it changes.",
+      "si": "'digitalRead into' පින් 2 බොත්තම විචල්‍යයක ගබඩා කරයි; එය වෙනස් වූ විට පමණක් ස්කෙච් එක මුද්‍රණය කරයි.",
+      "ta": "'digitalRead into' பின் 2 பொத்தானை மாறியில் சேமிக்கும்; மாறும்போது மட்டும் ஸ்கெட்ச் அச்சிடும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"before": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "digital_read", "params": {"pin": "2", "var": "now"} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_neq", "params": {"a": "now", "b": "x"}, "inputs": {"b": [
+            { "type": "var_get", "params": {"name": "before"} }]} }]}, "slots": {"children": [
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "logic_ternary", "params": {"cond": "now == LOW", "a": "\"pressed\"", "b": "\"released\""} }]} },
+          { "type": "var_assign", "params": {"name": "before", "value": "now"} }]} },
+        { "type": "delay_ms", "params": {"ms": "20"} }]} }] }
+  ]
+}

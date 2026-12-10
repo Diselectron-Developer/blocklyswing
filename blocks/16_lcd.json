@@ -1,0 +1,22 @@
+{
+  "sig": "v1:018e1ed5f5b25195aaffc0ee76dab0cb89287d704dd428bc0120d71796fc70d2",
+  "category": "LCD",
+  "color": "#5C6BC0",
+  "blocks": [
+    { "type": "lcd_init", "label": "LCD I2C {addr} size {cols} x {rows}", "shape": "statement", "includes": ["Wire.h", "LiquidCrystal_I2C.h"], "globals": ["LiquidCrystal_I2C lcd({addr}, {cols}, {rows});"], "tooltip": "Put in setup(). Common addresses: 0x27 or 0x3F",
+      "params": [{"name":"addr","type":"constant","default":"0x27"},{"name":"cols","type":"number","default":"16"},{"name":"rows","type":"number","default":"2"}],
+      "code": "lcd.begin();\nlcd.backlight();" },
+    { "type": "lcd_print", "label": "lcd.print()", "shape": "statement", "includes": ["Wire.h", "LiquidCrystal_I2C.h"],
+      "params": [{"name":"value","type":"expression","default":"\"Hello\""}],
+      "code": "lcd.print({value});" },
+    { "type": "lcd_set_cursor", "label": "lcd.setCursor()", "shape": "statement", "includes": ["Wire.h", "LiquidCrystal_I2C.h"],
+      "params": [{"name":"col","type":"expression","default":"0","check":"Number"},{"name":"row","type":"expression","default":"0","check":"Number"}],
+      "code": "lcd.setCursor({col}, {row});" },
+    { "type": "lcd_clear", "label": "lcd.clear()", "shape": "statement", "includes": ["Wire.h", "LiquidCrystal_I2C.h"],
+      "params": [],
+      "code": "lcd.clear();" },
+    { "type": "lcd_backlight", "label": "backlight {state}", "shape": "statement", "includes": ["Wire.h", "LiquidCrystal_I2C.h"],
+      "params": [{"name":"state","type":"dropdown","default":"backlight","options":["backlight (on)","noBacklight (off)"]}],
+      "code": "lcd.{state}();" }
+  ]
+}

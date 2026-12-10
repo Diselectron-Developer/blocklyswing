@@ -1,0 +1,45 @@
+{
+  "sig": "v1:3b56b590aae4d5596f422ad1498c2ada7117327df773d8b27eed3c5304345124",
+  "example": {
+    "title": {
+      "en": "Electronic dice",
+      "si": "විද්‍යුත් දාදු කැටය",
+      "ta": "மின்னணு பகடை"
+    },
+    "description": {
+      "en": "Press the button on pin 2 to roll a number from 1 to 6. A six gets a cheer.",
+      "si": "1 සිට 6 දක්වා අංකයක් ලබා ගැනීමට පින් 2 හි බොත්තම ඔබන්න. හයට විශේෂ පණිවිඩයක්.",
+      "ta": "1 முதல் 6 வரையிலான எண்ணைப் பெற பின் 2 இல் உள்ள பொத்தானை அழுத்து. ஆறுக்கு ஒரு பாராட்டு."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_int", "params": {"name": "roll", "value": "0"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Press the button to roll"} }]} }]} }] },
+    { "x": 40, "y": 354, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "button_pressed", "params": {"pin": "2"} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "roll", "value": "x"}, "inputs": {"value": [
+            { "type": "math_random", "params": {"lo": "1", "hi": "7"} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "You rolled "} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "roll"} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "logic_ternary", "params": {"cond": "x", "a": "\"Six! Roll again\"", "b": "\"\""}, "inputs": {"cond": [
+              { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "roll"} }], "b": [
+                { "type": "math_number", "params": {"num": "6"} }]} }]} }]} }]} }]} }] }
+  ]
+}

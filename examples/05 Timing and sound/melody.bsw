@@ -1,0 +1,34 @@
+{
+  "sig": "v1:454830560a185fa2fe25f3c5473aa57e249f383495ed24861cd66896654dbf2b",
+  "example": {
+    "title": {
+      "en": "Play a melody",
+      "si": "තනුවක් වාදනය",
+      "ta": "இசை வாசி"
+    },
+    "description": {
+      "en": "A buzzer on pin 8 plays a short tune with 'tone for ms', then a long note that 'no tone' stops.",
+      "si": "පින් 8 හි බසරය 'tone for ms' මඟින් කෙටි තනුවක් වාදනය කර, පසුව 'no tone' මඟින් නවතින දිගු ස්වරයක් වාදනය කරයි.",
+      "ta": "பின் 8 இல் உள்ள பஸர் 'tone for ms' மூலம் சிறு இசையையும், பின் 'no tone' நிறுத்தும் நீண்ட ஒலியையும் வாசிக்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "array_init", "params": {"type": "int", "name": "notes", "values": "262, 294, 330, 349, 392, 440, 494, 523"} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "for_each", "params": {"item": "f", "array": "notes"}, "slots": {"children": [
+          { "type": "tone_ms", "params": {"pin": "8", "freq": "f", "ms": "200"} },
+          { "type": "delay_ms", "params": {"ms": "250"} }]} },
+        { "type": "tone", "params": {"pin": "8", "freq": "880"} },
+        { "type": "delay_ms", "params": {"ms": "1000"} },
+        { "type": "no_tone", "params": {"pin": "8"} }]} }] },
+    { "x": 40, "y": 456, "blocks": [
+      { "type": "loop", "params": {} }] }
+  ]
+}

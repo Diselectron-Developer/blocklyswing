@@ -1,0 +1,39 @@
+{
+  "sig": "v1:3867f4f58bc19c623b8df95c620dc1f9766dd2a66425c3a0ef03d789432dd6c0",
+  "example": {
+    "title": {
+      "en": "Smooth moves with AccelStepper",
+      "si": "AccelStepper සමඟ සුමට චලනය",
+      "ta": "AccelStepper உடன் மென்மையான நகர்வு"
+    },
+    "description": {
+      "en": "A 28BYJ-48 speeds up and slows down smoothly between two positions. Needs the AccelStepper library (BlocklySwing offers to install it).",
+      "si": "28BYJ-48 එක ස්ථාන දෙකක් අතර සුමටව වේගවත් වී මන්දගාමී වේ. AccelStepper පුස්තකාලය අවශ්‍යයි (BlocklySwing එය ස්ථාපනය කිරීමට ඉදිරිපත් කරයි).",
+      "ta": "28BYJ-48 இரண்டு நிலைகளுக்கு இடையே மென்மையாக வேகமெடுத்து மெதுவாகும். AccelStepper நூலகம் தேவை (BlocklySwing அதை நிறுவ முன்வரும்)."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "accel_4wire", "params": {"name": "motor", "mode": "HALF4WIRE", "p1": "8", "p2": "9", "p3": "10", "p4": "11"} },
+        { "type": "accel_max_speed", "params": {"name": "motor", "v": "800"} },
+        { "type": "accel_acceleration", "params": {"name": "motor", "a": "300"} },
+        { "type": "accel_move_to", "params": {"name": "motor", "pos": "4096"} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "accel_distance", "params": {"name": "motor"} }], "b": [
+            { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+          { "type": "accel_move_to", "params": {"name": "motor", "pos": "x"}, "inputs": {"pos": [
+            { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_number", "params": {"num": "0"} }], "b": [
+              { "type": "accel_position", "params": {"name": "motor"} }]} }]} }]} },
+        { "type": "accel_run", "params": {"name": "motor"} }]} }] }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sig": "v1:fbf23cd4577f7325127c385d9eb29a87da412b9e0b061ca88c39b20b3070b1d5",
+  "example": {
+    "title": {
+      "en": "Run, coast and brake (DRV8833)",
+      "si": "ධාවනය, රෝල් වීම සහ තිරිංග (DRV8833)",
+      "ta": "ஓட்டு, உருள், நிறுத்து (DRV8833)"
+    },
+    "description": {
+      "en": "A motor on a DRV8833 (IN1 5, IN2 6) runs forward, brakes hard, runs backward at full speed, then coasts to a stop.",
+      "si": "DRV8833 (IN1 5, IN2 6) හි මෝටරය ඉදිරියට දිව, තදින් තිරිංග කර, පූර්ණ වේගයෙන් පසුපසට දිව, පසුව රෝල් වී නවතී.",
+      "ta": "DRV8833 (IN1 5, IN2 6) மோட்டார் முன்னால் ஓடி, கடுமையாக நிறுத்தி, முழு வேகத்தில் பின்னால் ஓடி, பின் உருண்டு நிற்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "motor_drv8833", "params": {"name": "motorA", "in1": "5", "in2": "6"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "motor_run", "params": {"name": "motorA", "dir": "forward", "speed": "150"} },
+        { "type": "delay_ms", "params": {"ms": "1500"} },
+        { "type": "motor_stop", "params": {"name": "motorA", "how": "brake"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "motor_run", "params": {"name": "motorA", "dir": "backward", "speed": "255"} },
+        { "type": "delay_ms", "params": {"ms": "1500"} },
+        { "type": "motor_stop", "params": {"name": "motorA", "how": "stop"} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] }
+  ]
+}

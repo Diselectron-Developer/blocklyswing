@@ -1,0 +1,37 @@
+{
+  "sig": "v1:7b50f4cabadbe51e390dde8bf69f0bbafa0d607515536a7470e338efd7949eec",
+  "example": {
+    "title": {
+      "en": "Songs on a buzzer",
+      "si": "බසරයේ ගීත",
+      "ta": "பஸரில் பாடல்கள்"
+    },
+    "description": {
+      "en": "A passive buzzer on pin 8 plays Twinkle Twinkle, Happy Birthday, Ode to Joy, Jingle Bells and a scale, then a tune written in RTTTL.",
+      "si": "පින් 8 හි passive බසරයක් Twinkle Twinkle, Happy Birthday, Ode to Joy, Jingle Bells සහ ස්වර පෙළක්, පසුව RTTTL වලින් ලියූ තනුවක් වාදනය කරයි.",
+      "ta": "பின் 8 இல் உள்ள passive பஸர் Twinkle Twinkle, Happy Birthday, Ode to Joy, Jingle Bells, ஒரு ஸ்வர வரிசை, பின் RTTTL இல் எழுதிய இசையை வாசிக்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "buzz_melody", "params": {"pin": "8", "song": "twinkle"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "buzz_melody", "params": {"pin": "8", "song": "birthday"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "buzz_melody", "params": {"pin": "8", "song": "odeToJoy"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "buzz_melody", "params": {"pin": "8", "song": "jingleBells"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "buzz_melody", "params": {"pin": "8", "song": "scale"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "buzz_rtttl", "params": {"pin": "8", "tune": "Mine:d=8,o=5,b=150:c,e,g,4c6,p,g,4c6,4p,c6,b,a,g,2c6"} }]} }] },
+    { "x": 40, "y": 498, "blocks": [
+      { "type": "loop", "params": {} }] }
+  ]
+}

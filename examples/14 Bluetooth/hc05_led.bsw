@@ -1,0 +1,46 @@
+{
+  "sig": "v1:27f26319b2461ddfc75521b3f1b0d9b324de70b5b33f3c7b15387abe94712201",
+  "example": {
+    "title": {
+      "en": "LED from your phone (HC-05)",
+      "si": "දුරකථනයෙන් LED (HC-05)",
+      "ta": "தொலைபேசியிலிருந்து LED (HC-05)"
+    },
+    "description": {
+      "en": "HC-05 TX → pin 10, RX → pin 11 (through a divider). Pair with code 1234, then send 1 or 0 from a Bluetooth terminal app. Android only.",
+      "si": "HC-05 TX → පින් 10, RX → පින් 11 (බෙදුමක් හරහා). 1234 කේතයෙන් යුගල කර, Bluetooth ටර්මිනල් යෙදුමකින් 1 හෝ 0 යවන්න. Android සඳහා පමණි.",
+      "ta": "HC-05 TX → பின் 10, RX → பின் 11 (பிரிப்பான் வழியாக). 1234 குறியீட்டுடன் இணைத்து, Bluetooth டெர்மினல் செயலியிலிருந்து 1 அல்லது 0 அனுப்பு. Android மட்டும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"c": "String"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "bt_hc05", "params": {"rx": "10", "tx": "11", "baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "bt_available", "params": {} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "c", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_char", "params": {} }]} },
+          { "type": "if", "params": {"condition": "x", "condition1": "x"}, "mutation": {"elseIf": 1, "else": false}, "inputs": {"condition": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "c"} }], "b": [
+              { "type": "text", "params": {"text": "1"} }]} }], "condition1": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "c"} }], "b": [
+              { "type": "text", "params": {"text": "0"} }]} }]}, "slots": {"children": [
+            { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} },
+            { "type": "bt_send_line", "params": {"value": "x"}, "inputs": {"value": [
+              { "type": "text", "params": {"text": "LED on"} }]} }], "do1": [
+            { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} },
+            { "type": "bt_send_line", "params": {"value": "x"}, "inputs": {"value": [
+              { "type": "text", "params": {"text": "LED off"} }]} }]} }]} }]} }] }
+  ]
+}

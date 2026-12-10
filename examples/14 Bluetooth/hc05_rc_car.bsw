@@ -1,0 +1,55 @@
+{
+  "sig": "v1:4639fc6942d8989f6a2a655eba996abdeadacc11778edea23262fdc385b06397",
+  "example": {
+    "title": {
+      "en": "Bluetooth RC car (HC-05)",
+      "si": "Bluetooth RC කාර් (HC-05)",
+      "ta": "Bluetooth RC கார் (HC-05)"
+    },
+    "description": {
+      "en": "Send F, B, L, R or S from a Bluetooth terminal (or an RC-car app) to drive. Two motors on an L298N (left 7, 8, EN 5 · right 12, 13, EN 6); HC-05 on pins 10 / 11.",
+      "si": "ධාවනය කිරීමට Bluetooth ටර්මිනලයකින් (හෝ RC කාර් යෙදුමකින්) F, B, L, R හෝ S යවන්න. L298N හි මෝටර් දෙක (වම 7, 8, EN 5 · දකුණ 12, 13, EN 6); HC-05 පින් 10 / 11.",
+      "ta": "ஓட்ட Bluetooth டெர்மினலிலிருந்து (அல்லது RC கார் செயலி) F, B, L, R அல்லது S அனுப்பு. L298N இல் இரண்டு மோட்டார்கள் (இடம் 7, 8, EN 5 · வலம் 12, 13, EN 6); HC-05 பின் 10 / 11."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"cmd": "String"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "bt_hc05", "params": {"rx": "10", "tx": "11", "baud": "9600"} },
+        { "type": "motor_l298n", "params": {"name": "leftMotor", "in1": "7", "in2": "8", "en": "5"} },
+        { "type": "motor_l298n", "params": {"name": "rightMotor", "in1": "12", "in2": "13", "en": "6"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "bt_available", "params": {} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "cmd", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_char", "params": {} }]} },
+          { "type": "if", "params": {"condition": "x", "condition1": "x", "condition2": "x", "condition3": "x", "condition4": "x"}, "mutation": {"elseIf": 4, "else": false}, "inputs": {"condition": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "F"} }]} }], "condition1": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "B"} }]} }], "condition2": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "L"} }]} }], "condition3": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "R"} }]} }], "condition4": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "S"} }]} }]}, "slots": {"children": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "forward", "speed": "220"} }], "do1": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "backward", "speed": "220"} }], "do2": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "left", "speed": "180"} }], "do3": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "right", "speed": "180"} }], "do4": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "stop", "speed": "0"} }]} }]} }]} }] }
+  ]
+}

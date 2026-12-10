@@ -1,0 +1,27 @@
+BlocklySwing
+Copyright 2026 the BlocklySwing authors
+Developed by Saliya Ruchiranga.
+
+Development of BlocklySwing is sponsored by digimetz (https://digimetz.com).
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+As section 4(d) of that licence requires, any copy or Derivative Work you
+distribute must keep this NOTICE text, including the line
+"Sponsored by digimetz", in a NOTICE file shipped with it, in its
+documentation, or in the credits / About screen where such notices normally
+appear. The About dialog of BlocklySwing shows it; please keep it there.
+
+"digimetz" is a trade name of its owner. The Apache License does not grant
+permission to use it (section 6), except to say where the work comes from as
+this notice does. Modified versions must not suggest that digimetz made or
+endorses them.
+
+Third-party software
+--------------------
+BlocklySwing runs arduino-cli (https://github.com/arduino/arduino-cli) as a
+separate program to compile and upload sketches. arduino-cli is not part of
+this product's source code; it is licensed under the GNU General Public
+License v3 (see tools/arduino-cli/LICENSE.txt), and its source code is
+available at https://github.com/arduino/arduino-cli. Arduino libraries that
+BlocklySwing offers to install are downloaded by the user through arduino-cli
+and keep their own licences.

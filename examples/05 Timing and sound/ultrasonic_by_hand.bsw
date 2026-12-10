@@ -1,0 +1,42 @@
+{
+  "sig": "v1:ccebce3cbb6a08b0d4dcc9dd76e9f55f5faac1a4ccf520f5b8dd9d4711d363c7",
+  "example": {
+    "title": {
+      "en": "Distance with pulseIn",
+      "si": "pulseIn සමඟ දුර",
+      "ta": "pulseIn மூலம் தூரம்"
+    },
+    "description": {
+      "en": "Drives an HC-SR04 by hand: a 10 µs pulse on TRIG (pin 7), then pulseIn on ECHO (pin 6) gives the echo time; ÷ 58 gives cm.",
+      "si": "HC-SR04 අතින් පාලනය: TRIG (පින් 7) මත µs 10 ස්පන්දයක්, පසුව ECHO (පින් 6) මත pulseIn දෝංකාර කාලය දෙයි; ÷ 58 කළ විට cm.",
+      "ta": "HC-SR04 ஐக் கையால் இயக்கல்: TRIG (பின் 7) இல் 10 µs துடிப்பு, பின் ECHO (பின் 6) இல் pulseIn எதிரொலி நேரத்தைத் தரும்; ÷ 58 = cm."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"echo": "long"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "7", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "6", "mode": "INPUT"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "digital_write", "params": {"pin": "7", "value": "HIGH"} },
+        { "type": "delay_us", "params": {"us": "10"} },
+        { "type": "digital_write", "params": {"pin": "7", "value": "LOW"} },
+        { "type": "var_assign", "params": {"name": "echo", "value": "x"}, "inputs": {"value": [
+          { "type": "pulse_in", "params": {"pin": "6", "level": "HIGH", "timeout": "30000"} }]} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Distance (cm): "} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_div", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "echo"} }], "b": [
+            { "type": "math_number", "params": {"num": "58"} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "200"} }]} }] }
+  ]
+}

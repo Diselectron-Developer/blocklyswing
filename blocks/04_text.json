@@ -1,0 +1,16 @@
+{
+  "sig": "v1:1e0ddb098ead84fe04d0e68a0057b2a944483f5c92f36c07d7b254ff83a98912",
+  "category": "Text",
+  "color": "#5BA58C",
+  "blocks": [
+    { "type": "text", "label": "{text}", "shape": "expression", "output": "String",
+      "params": [{"name":"text","type":"string","default":"Hello"}],
+      "code": "\"{text}\"" },
+    { "type": "text_join", "label": "join {a} {b}", "shape": "expression", "output": "String",
+      "params": [{"name":"a","type":"expression","default":"\"x = \""},{"name":"b","type":"expression","default":"x"}],
+      "code": "String({a}) + String({b})" },
+    { "type": "text_length", "label": "length of {s}", "shape": "expression", "output": "Number",
+      "params": [{"name":"s","type":"expression","default":"\"abc\""}],
+      "code": "String({s}).length()" }
+  ]
+}

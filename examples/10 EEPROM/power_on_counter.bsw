@@ -1,0 +1,38 @@
+{
+  "sig": "v1:2323b87224c429aaba3a8e157aec1d51b886642365308a1b6ae61ebce5c83489",
+  "example": {
+    "title": {
+      "en": "Count how often it was switched on",
+      "si": "ක්‍රියාත්මක කළ වාර ගණන",
+      "ta": "இயக்கிய முறைகளின் எண்ணிக்கை"
+    },
+    "description": {
+      "en": "The count is kept in EEPROM address 0, so it survives power-off and resets. Press reset a few times and watch it grow.",
+      "si": "ගණන EEPROM ලිපිනය 0 හි තබා ඇති නිසා විදුලිය ඉවත් කිරීමෙන් පසුද රැඳේ. reset කිහිප වරක් ඔබා එය වැඩි වන අයුරු බලන්න.",
+      "ta": "எண்ணிக்கை EEPROM முகவரி 0 இல் இருப்பதால் மின் நிறுத்தத்துக்குப் பின்னும் இருக்கும். reset ஐ சில முறை அழுத்தி அது வளர்வதைப் பார்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "var_int", "params": {"name": "boots", "value": "x"}, "inputs": {"value": [
+          { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "eeprom_read", "params": {"addr": "0"} }], "b": [
+            { "type": "math_number", "params": {"num": "1"} }]} }]} },
+        { "type": "eeprom_write", "params": {"addr": "0", "value": "boots"} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Switched on "} }]} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "var_get", "params": {"name": "boots"} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": " times"} }]} }]} }] },
+    { "x": 40, "y": 532, "blocks": [
+      { "type": "loop", "params": {} }] }
+  ]
+}

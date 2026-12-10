@@ -1,0 +1,63 @@
+{
+  "sig": "v1:bf00aa1d2ea030b7d69c831a27582c5d42bcff42c6d6acd50bb86062fcb3cf2a",
+  "example": {
+    "title": {
+      "en": "Night light",
+      "si": "රාත්‍රී ලාම්පුව",
+      "ta": "இரவு விளக்கு"
+    },
+    "description": {
+      "en": "A light sensor (LDR divider) on A0 and a motion sensor on pin 3: the LED on pin 9 lights when it is dark and something moves, or when the button on pin 2 is held.",
+      "si": "A0 හි ආලෝක සංවේදකය (LDR) සහ පින් 3 හි චලන සංවේදකය: අඳුරු වී යමක් චලනය වන විට, හෝ පින් 2 බොත්තම ඔබා සිටින විට පින් 9 LED දැල්වේ.",
+      "ta": "A0 இல் ஒளி உணரி (LDR), பின் 3 இல் இயக்க உணரி: இருட்டாக இருந்து ஏதாவது அசைந்தால், அல்லது பின் 2 பொத்தானை அழுத்தியிருந்தால் பின் 9 LED எரியும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"light": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_bool", "params": {"name": "override", "value": "false"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "9", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "3", "mode": "INPUT"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 320, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "light", "value": "x"}, "inputs": {"value": [
+          { "type": "analog_read", "params": {"pin": "A0"} }]} },
+        { "type": "var_assign", "params": {"name": "override", "value": "x"}, "inputs": {"value": [
+          { "type": "logic_neq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "digital_read_value", "params": {"pin": "2"} }], "b": [
+            { "type": "logic_highlow", "params": {"value": "HIGH"} }]} }]} },
+        { "type": "if", "params": {"condition": "x", "condition1": "x"}, "mutation": {"elseIf": 1, "else": true}, "inputs": {"condition": [
+          { "type": "logic_or", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "logic_and", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "logic_lt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "light"} }], "b": [
+                { "type": "math_number", "params": {"num": "300"} }]} }], "b": [
+              { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "digital_read_value", "params": {"pin": "3"} }], "b": [
+                { "type": "math_number", "params": {"num": "0"} }]} }]} }], "b": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "override"} }], "b": [
+              { "type": "logic_boolean", "params": {"value": "true"} }]} }]} }], "condition1": [
+          { "type": "logic_gte", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "light"} }], "b": [
+            { "type": "math_number", "params": {"num": "700"} }]} }]}, "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "9", "value": "HIGH"} }], "do1": [
+          { "type": "digital_write", "params": {"pin": "9", "value": "LOW"} }], "else": [
+          { "type": "digital_write", "params": {"pin": "9", "value": "LOW"} }]} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_lte", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "light"} }], "b": [
+            { "type": "math_number", "params": {"num": "50"} }]} }]}, "slots": {"children": [
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "Very dark"} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "100"} }]} }] }
+  ]
+}

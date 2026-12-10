@@ -1,0 +1,43 @@
+{
+  "sig": "v1:3d787ed2c3b478ad6600acda45dde523294b48832e47f62033a81be5489e3f1f",
+  "example": {
+    "title": {
+      "en": "Make a tone by hand",
+      "si": "අතින් ස්වරයක් සෑදීම",
+      "ta": "கையால் ஒலி உருவாக்கல்"
+    },
+    "description": {
+      "en": "Switches the buzzer pin 8 on and off every 500 µs (delay in microseconds) to make a 1 kHz beep, and measures how long it took with micros().",
+      "si": "1 kHz ශබ්දයක් සෑදීමට බසර් පින් 8 µs 500 කට වරක් (මයික්‍රෝ තත්පර delay) දල්වා නිවා, micros() මඟින් ගත වූ කාලය මනියි.",
+      "ta": "1 kHz ஒலிக்காக பஸர் பின் 8 ஐ 500 µs க்கு ஒருமுறை (மைக்ரோ வினாடி delay) இயக்கி அணைத்து, micros() மூலம் எடுத்த நேரத்தை அளக்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"start": "unsigned long"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "8", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "start", "value": "x"}, "inputs": {"value": [
+          { "type": "micros", "params": {} }]} },
+        { "type": "repeat", "params": {"times": "1000"}, "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "8", "value": "HIGH"} },
+          { "type": "delay_us", "params": {"us": "500"} },
+          { "type": "digital_write", "params": {"pin": "8", "value": "LOW"} },
+          { "type": "delay_us", "params": {"us": "500"} }]} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "1000 waves took (µs): "} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "micros", "params": {} }], "b": [
+            { "type": "var_get", "params": {"name": "start"} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] }
+  ]
+}

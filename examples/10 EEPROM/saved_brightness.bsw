@@ -1,0 +1,56 @@
+{
+  "sig": "v1:ebea683af1f3336149a111429ae1966e76844bf9315872382d5bb6d369d511aa",
+  "example": {
+    "title": {
+      "en": "Remember a setting (ESP8266)",
+      "si": "සැකසුමක් මතක තබා ගැනීම (ESP8266)",
+      "ta": "அமைப்பை நினைவில் வைத்தல் (ESP8266)"
+    },
+    "description": {
+      "en": "The button on D3 steps the LED brightness; it is saved with EEPROM put / commit and read back with get after a restart.",
+      "si": "D3 බොත්තම LED දීප්තිය වෙනස් කරයි; එය EEPROM put / commit මඟින් සුරැකී, නැවත ආරම්භයේදී get මඟින් කියවේ.",
+      "ta": "D3 பொத்தான் LED ஒளிர்வை மாற்றும்; அது EEPROM put / commit மூலம் சேமிக்கப்பட்டு, மறுதொடக்கத்தில் get மூலம் படிக்கப்படும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP8266 NodeMCU",
+  "fqbn": "esp8266:esp8266:nodemcuv2",
+  "variables": {"level": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "eeprom_begin", "params": {"size": "64"} },
+        { "type": "eeprom_get", "params": {"name": "level", "addr": "0"} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_or", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "logic_lt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "level"} }], "b": [
+              { "type": "math_number", "params": {"num": "0"} }]} }], "b": [
+            { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "level"} }], "b": [
+              { "type": "math_number", "params": {"num": "1023"} }]} }]} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "level", "value": "512"} }]} },
+        { "type": "pin_mode", "params": {"pin": "D3", "mode": "INPUT_PULLUP"} },
+        { "type": "pin_mode", "params": {"pin": "D4", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 600, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "analog_write", "params": {"pin": "D4", "value": "level"} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "button_pressed", "params": {"pin": "D3"} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "level", "value": "x"}, "inputs": {"value": [
+            { "type": "math_mod", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "level"} }], "b": [
+                { "type": "math_number", "params": {"num": "128"} }]} }], "b": [
+              { "type": "math_number", "params": {"num": "1024"} }]} }]} },
+          { "type": "eeprom_put", "params": {"name": "level", "addr": "0"} },
+          { "type": "eeprom_commit", "params": {} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "Saved "} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "level"} }]} }]} }]} }] }
+  ]
+}

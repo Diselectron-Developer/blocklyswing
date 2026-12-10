@@ -1,0 +1,55 @@
+{
+  "sig": "v1:cea9db16b3607cf15cd6f500eeabbaafc96b9c324f081f179e7f04d62fdc6440",
+  "example": {
+    "title": {
+      "en": "Switch an LED from a web page",
+      "si": "වෙබ් පිටුවකින් LED එක මාරු කිරීම",
+      "ta": "இணையப் பக்கத்திலிருந்து LED ஐ மாற்றுதல்"
+    },
+    "description": {
+      "en": "Joins your WiFi (change the name and password), prints its IP address, and serves a page with On / Off links for the LED on GPIO 2.",
+      "si": "ඔබේ WiFi වෙත සම්බන්ධ වී (නම සහ මුරපදය වෙනස් කරන්න), IP ලිපිනය මුද්‍රණය කර, GPIO 2 LED සඳහා On / Off සබැඳි සහිත පිටුවක් සපයයි.",
+      "ta": "உங்கள் WiFi யில் இணைந்து (பெயர், கடவுச்சொல்லை மாற்று), IP முகவரியை அச்சிட்டு, GPIO 2 LED க்கான On / Off இணைப்புகளுடன் பக்கத்தை வழங்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP32 Dev Module",
+  "fqbn": "esp32:esp32:esp32",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "OUTPUT"} },
+        { "type": "wifi_connect", "params": {"ssid": "MyNetwork", "password": "password"} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Open http://"} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "wifi_ip", "params": {} }]} },
+        { "type": "web_on", "params": {"path": "/", "func": "showPage"} },
+        { "type": "web_on", "params": {"path": "/led", "func": "setLed"} },
+        { "type": "web_begin", "params": {"port": "80"} }]} }] },
+    { "x": 40, "y": 464, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "web_handle", "params": {} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_not", "params": {"a": "x"}, "inputs": {"a": [
+            { "type": "wifi_connected", "params": {} }]} }]}, "slots": {"children": [
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "WiFi lost"} }]} },
+          { "type": "delay_ms", "params": {"ms": "1000"} }]} }]} }] },
+    { "x": 600, "y": 30, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "showPage", "params": ""}, "slots": {"children": [
+        { "type": "web_send", "params": {"status": "200", "mime": "text/html", "body": "\"<h1>LED</h1><a href='/led?state=on'>On</a> &nbsp; <a href='/led?state=off'>Off</a>\""} }]} }] },
+    { "x": 600, "y": 158, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "setLed", "params": ""}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "web_arg", "params": {"name": "state"} }], "b": [
+            { "type": "text", "params": {"text": "on"} }]} }]}, "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "2", "value": "HIGH"} }], "else": [
+          { "type": "digital_write", "params": {"pin": "2", "value": "LOW"} }]} },
+        { "type": "web_send", "params": {"status": "200", "mime": "text/html", "body": "\"<h1>LED</h1><a href='/led?state=on'>On</a> &nbsp; <a href='/led?state=off'>Off</a>\""} }]} }] }
+  ]
+}

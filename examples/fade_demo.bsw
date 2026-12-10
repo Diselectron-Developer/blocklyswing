@@ -1,0 +1,26 @@
+{
+  "sig": "v1:b7486b26c6b592529321606a00a10714e595aefc0943494acf5afd248ea158aa",
+  "app": "BlocklySwing",
+  "version": 1,
+  "board": "Arduino Uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_int", "params": {"name": "brightness", "value": "0"} }] },
+    { "x": 40, "y": 100, "blocks": [
+      { "type": "setup", "params": {}, "body": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "pin_mode", "params": {"pin": "9", "mode": "OUTPUT"} }] }] },
+    { "x": 40, "y": 250, "blocks": [
+      { "type": "loop", "params": {}, "body": [
+        { "type": "var_assign", "params": {"name": "brightness", "value": "0"}, "inputs": {"value": [
+          { "type": "math_map", "params": {"val": "x", "in1": "0", "in2": "1023", "out1": "0", "out2": "255"}, "inputs": {"val": [
+            { "type": "analog_read", "params": {"pin": "A0"} }]} }]} },
+        { "type": "analog_write", "params": {"pin": "9", "value": "brightness"} },
+        { "type": "if", "params": {"condition": "x > 0"}, "inputs": {"condition": [
+          { "type": "logic_gt", "params": {"a": "brightness", "b": "200"} }]}, "body": [
+          { "type": "serial_println", "params": {"value": "\"Bright!\""} }] },
+        { "type": "delay_ms", "params": {"ms": "20"} }] }] },
+    { "x": 420, "y": 60, "blocks": [
+      { "type": "math_random", "params": {"lo": "0", "hi": "100"} }] }
+  ]
+}

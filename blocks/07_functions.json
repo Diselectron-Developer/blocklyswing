@@ -1,0 +1,22 @@
+{
+  "sig": "v1:4f90f73bd894ffe27931be1bd55f002c01fb64e01f8f6c0df6e459a0e85a9c24",
+  "category": "Functions",
+  "color": "#995BA5",
+  "blocks": [
+    { "type": "func_def", "label": "{rtype} {name} ( {params} )", "shape": "hat", "function": true, "tooltip": "Defines a function. Parameters like: int a, float b",
+      "params": [{"name":"rtype","type":"dropdown","default":"void","options":["void","int","long","float","bool","String"]},{"name":"name","type":"text","default":"myFunction"},{"name":"params","type":"free","default":""}],
+      "code": "{rtype} {name}({params}) {\n{children}}" },
+    { "type": "func_call", "label": "call {name} ( {args} )", "shape": "statement",
+      "params": [{"name":"name","type":"function","default":""},{"name":"args","type":"free","default":""}],
+      "code": "{name}({args});" },
+    { "type": "func_call_value", "label": "{name} ( {args} )", "shape": "expression",
+      "params": [{"name":"name","type":"function","default":""},{"name":"args","type":"free","default":""}],
+      "code": "{name}({args})" },
+    { "type": "return", "label": "return {value}", "shape": "terminal",
+      "params": [{"name":"value","type":"expression","default":"0"}],
+      "code": "return {value};" },
+    { "type": "return_void", "label": "return", "shape": "terminal",
+      "params": [],
+      "code": "return;" }
+  ]
+}

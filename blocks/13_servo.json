@@ -1,0 +1,19 @@
+{
+  "sig": "v1:a6784e6c96a8d5c0b9bfce6b0aced42228022f6f2a11220edbe434df0baab665",
+  "category": "Servo",
+  "color": "#9C27B0",
+  "blocks": [
+    { "type": "servo_attach", "label": "{name}.attach({pin})", "shape": "statement",
+      "params": [{"name":"name","type":"text","default":"myServo"},{"name":"pin","type":"pin","default":"9","pins":"pwm"}],
+      "code": "{name}.attach({pin});" },
+    { "type": "servo_write", "label": "{name}.write({angle})", "shape": "statement",
+      "params": [{"name":"name","type":"text","default":"myServo"},{"name":"angle","type":"expression","default":"90","check":"Number"}],
+      "code": "{name}.write({angle});" },
+    { "type": "servo_read", "label": "{name}.read()", "shape": "expression", "output": "Number",
+      "params": [{"name":"name","type":"text","default":"myServo"}],
+      "code": "{name}.read()" },
+    { "type": "servo_detach", "label": "{name}.detach()", "shape": "statement",
+      "params": [{"name":"name","type":"text","default":"myServo"}],
+      "code": "{name}.detach();" }
+  ]
+}

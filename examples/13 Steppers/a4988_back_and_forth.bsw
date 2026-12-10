@@ -1,0 +1,40 @@
+{
+  "sig": "v1:933b2135f3aeb092893521220fe7fe241f3102f3ea268bbe322b626b3c801991",
+  "example": {
+    "title": {
+      "en": "A4988 / DRV8825: back and forth",
+      "si": "A4988 / DRV8825: ඉදිරියට සහ ආපසු",
+      "ta": "A4988 / DRV8825: முன்னும் பின்னும்"
+    },
+    "description": {
+      "en": "A NEMA 17 on an A4988 (STEP 3, DIR 4, EN 8): one full turn, two turns back, then the power is switched off for two seconds.",
+      "si": "A4988 හි NEMA 17 (STEP 3, DIR 4, EN 8): එක් පූර්ණ කැරකීමක්, කැරකීම් දෙකක් ආපසු, පසුව තත්පර දෙකකට බලය නිවා දමයි.",
+      "ta": "A4988 இல் NEMA 17 (STEP 3, DIR 4, EN 8): ஒரு முழுச் சுற்று, இரண்டு சுற்று பின்னால், பின் இரண்டு வினாடிகள் மின்சாரம் அணைக்கப்படும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "stepdir_init", "params": {"name": "drive", "step": "3", "dir": "4", "en": "8", "steps": "200"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "stepdir_power", "params": {"name": "drive", "on": "on"} },
+        { "type": "stepdir_speed", "params": {"name": "drive", "rpm": "120"} },
+        { "type": "stepdir_turn", "params": {"name": "drive", "deg": "360"} },
+        { "type": "delay_ms", "params": {"ms": "300"} },
+        { "type": "stepdir_speed", "params": {"name": "drive", "rpm": "60"} },
+        { "type": "stepdir_move", "params": {"name": "drive", "steps": "-400"} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Position: "} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "stepdir_position", "params": {"name": "drive"} }]} },
+        { "type": "stepdir_power", "params": {"name": "drive", "on": "off"} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "sig": "v1:089f68b7b2ece97445bf5178cbffb1952b917ab89da763913b527c991d5d2fbd",
+  "example": {
+    "title": {
+      "en": "Shapes on an OLED",
+      "si": "OLED එකේ හැඩ",
+      "ta": "OLED இல் வடிவங்கள்"
+    },
+    "description": {
+      "en": "Draws lines, boxes, circles and dots, flashes the screen inverted, then scrolls the picture.",
+      "si": "රේඛා, කොටු, කව සහ තිත් ඇඳ, තිරය ප්‍රතිලෝම ලෙස දල්වා, පසුව පින්තූරය ගලා යවයි.",
+      "ta": "கோடுகள், பெட்டிகள், வட்டங்கள், புள்ளிகளை வரைந்து, திரையைத் தலைகீழாக மின்னச் செய்து, படத்தை உருட்டும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "oled_init", "params": {"w": "128", "h": "64", "addr": "0x3C"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "oled_scroll", "params": {"dir": "stop"} },
+        { "type": "oled_clear", "params": {} },
+        { "type": "oled_line", "params": {"x1": "0", "y1": "0", "x2": "127", "y2": "63"} },
+        { "type": "oled_line", "params": {"x1": "127", "y1": "0", "x2": "0", "y2": "63"} },
+        { "type": "oled_rect", "params": {"x": "4", "y": "4", "w": "40", "h": "24", "fill": "false"} },
+        { "type": "oled_rect", "params": {"x": "84", "y": "36", "w": "40", "h": "24", "fill": "true"} },
+        { "type": "oled_circle", "params": {"x": "64", "y": "32", "r": "14", "fill": "false"} },
+        { "type": "oled_circle", "params": {"x": "20", "y": "50", "r": "8", "fill": "true"} },
+        { "type": "for", "params": {"var": "i", "from": "0", "to": "40", "step": "1"}, "slots": {"children": [
+          { "type": "oled_pixel", "params": {"x": "x", "y": "x", "on": "true"}, "inputs": {"x": [
+            { "type": "math_random", "params": {"lo": "0", "hi": "128"} }], "y": [
+            { "type": "math_random", "params": {"lo": "0", "hi": "64"} }]} }]} },
+        { "type": "oled_show", "params": {} },
+        { "type": "delay_ms", "params": {"ms": "1500"} },
+        { "type": "oled_invert", "params": {"on": "true"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "oled_invert", "params": {"on": "false"} },
+        { "type": "oled_scroll", "params": {"dir": "right"} },
+        { "type": "delay_ms", "params": {"ms": "2000"} },
+        { "type": "oled_scroll", "params": {"dir": "left"} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] }
+  ]
+}

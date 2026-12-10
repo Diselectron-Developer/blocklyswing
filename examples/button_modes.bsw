@@ -1,0 +1,39 @@
+{
+  "sig": "v1:38291b3907aaaf2e1251ed7cbefe9f446cf4a2f74cf014997ca8c3c67d582762",
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "variables": {"mode": "int", "presses": "int"},
+  "notes": [
+    {"x": 520, "y": 220, "w": 260, "h": 90, "text": "Press the button on pin 2:\nthe LED pattern changes and every 10th press prints a message."}
+  ],
+  "stacks": [
+    { "x": 40, "y": 40, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "115200"} },
+        { "type": "pin_mode", "params": {"pin": "13", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "attach_interrupt", "params": {"pin": "2", "mode": "FALLING", "isr": "onPress"} }]} }] },
+    { "x": 40, "y": 240, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "every_ms", "params": {"ms": "500"}, "comment": "Blink without delay()", "commentOpen": true, "slots": {"children": [
+          { "type": "switch", "params": {"value": "x", "case1": "0", "case2": "1"}, "mutation": {"cases": 2, "default": true}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "mode"} }]}, "slots": {"case1": [
+            { "type": "digital_write", "params": {"pin": "13", "value": "HIGH"} }], "case2": [
+            { "type": "digital_write", "params": {"pin": "13", "value": "LOW"} }]} }]} },
+        { "type": "if", "params": {"condition": "x > 0"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "logic_gt", "params": {"a": "x", "b": "9"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "presses"} }]} }]}, "slots": {"children": [
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "Ten presses!"} }]} },
+          { "type": "var_assign", "params": {"name": "presses", "value": "0"} }], "else": [
+          { "type": "tone_ms", "params": {"pin": "8", "freq": "440", "ms": "200"}, "disabled": true }]} }]} }] },
+    { "x": 520, "y": 40, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "onPress", "params": ""}, "slots": {"children": [
+        { "type": "var_increment", "params": {"name": "presses"} },
+        { "type": "var_change", "params": {"name": "mode", "delta": "1"} },
+        { "type": "var_assign", "params": {"name": "mode", "value": "0"}, "inputs": {"value": [
+          { "type": "math_mod", "params": {"a": "x", "b": "2"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "mode"} }]} }]} }]} }] }
+  ]
+}

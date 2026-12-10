@@ -1,0 +1,31 @@
+{
+  "sig": "v1:364d73d0100ff47f4c71631e595903165af2e2f3fa744f454086fbc719c4f5c5",
+  "example": {
+    "title": {
+      "en": "Blink",
+      "si": "LED එක දැල්වීම",
+      "ta": "LED மின்னல்"
+    },
+    "description": {
+      "en": "Turns the built-in LED on and off every half second. The first sketch to try on a new board.",
+      "si": "ඇතුළත් LED එක තත්පර භාගයකට වරක් දල්වා නිවා දමයි. නව බෝඩ් එකක මුලින්ම උත්සාහ කළ යුතු ස්කෙච් එක.",
+      "ta": "உள்ளமைந்த LED ஐ அரை வினாடிக்கு ஒருமுறை எரித்து அணைக்கும். புதிய பலகையில் முதலில் முயற்சிக்க வேண்டிய ஸ்கெட்ச்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} },
+        { "type": "delay_ms", "params": {"ms": "500"} }]} }] }
+  ]
+}

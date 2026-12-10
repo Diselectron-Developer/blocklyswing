@@ -1,0 +1,44 @@
+{
+  "sig": "v1:601ba50e5f6f8a3964227b22270d927ad306211c68dc215ab61d45a1a9e0b448",
+  "name": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "servoHeader": "Servo.h",
+  "includes": [],
+  "defines": [],
+  "pins": {
+    "digital": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "LED_BUILTIN"
+    ],
+    "analog": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "pwm": [
+      "3",
+      "5",
+      "6",
+      "9",
+      "10",
+      "11"
+    ]
+  },
+  "hideCategories": ["WiFi", "ESP32 Bluetooth"]
+}

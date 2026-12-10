@@ -1,0 +1,59 @@
+{
+  "sig": "v1:5e5b903a5f0bd2fc453210fa30fa76a88532e4ba67dd36928592e7fc0109ef4c",
+  "example": {
+    "title": {
+      "en": "Reaction timer",
+      "si": "ප්‍රතික්‍රියා කාල මානය",
+      "ta": "எதிர்வினை நேரமானி"
+    },
+    "description": {
+      "en": "After a random wait the LED lights: press the button on pin 2 as fast as you can. An interrupt notes the moment, then is switched off until the next round.",
+      "si": "අහඹු කාලයකට පසු LED දැල්වේ: හැකි ඉක්මනින් පින් 2 බොත්තම ඔබන්න. බාධකයක් (interrupt) එම මොහොත සටහන් කර ඊළඟ වටය දක්වා අක්‍රිය වේ.",
+      "ta": "சீரற்ற காத்திருப்புக்குப் பின் LED எரியும்: பின் 2 பொத்தானை விரைவாக அழுத்து. இடைமறிப்பு (interrupt) அந்த நேரத்தைக் குறித்து அடுத்த சுற்று வரை அணையும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"shownAt": "unsigned long"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_int", "params": {"name": "pressedAt", "value": "0"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 320, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Get ready…"} }]} },
+        { "type": "delay_ms", "params": {"ms": "x"}, "inputs": {"ms": [
+          { "type": "math_random", "params": {"lo": "1000", "hi": "4000"} }]} },
+        { "type": "var_assign", "params": {"name": "pressedAt", "value": "0"} },
+        { "type": "var_assign", "params": {"name": "shownAt", "value": "x"}, "inputs": {"value": [
+          { "type": "millis", "params": {} }]} },
+        { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} },
+        { "type": "attach_interrupt", "params": {"pin": "2", "mode": "FALLING", "isr": "onPress"} },
+        { "type": "while", "params": {"condition": "x"}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "pressedAt"} }], "b": [
+            { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+          { "type": "delay_ms", "params": {"ms": "1"} }]} },
+        { "type": "detach_interrupt", "params": {"pin": "2"} },
+        { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Reaction (ms): "} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "pressedAt"} }], "b": [
+            { "type": "var_get", "params": {"name": "shownAt"} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] },
+    { "x": 600, "y": 30, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "onPress", "params": ""}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "pressedAt", "value": "x"}, "inputs": {"value": [
+          { "type": "millis", "params": {} }]} }]} }] }
+  ]
+}

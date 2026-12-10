@@ -1,0 +1,40 @@
+{
+  "sig": "v1:0ff87c844f2beab9caeedebecb3c2696ca5c25ed352847c0301d642f8e2f5e61",
+  "example": {
+    "title": {
+      "en": "Hello on an LCD",
+      "si": "LCD එකේ ආයුබෝවන්",
+      "ta": "LCD இல் வணக்கம்"
+    },
+    "description": {
+      "en": "A 16×2 I2C LCD (address 0x27, on A4 / A5) shows a greeting and the seconds since start. Every 10 s the backlight blinks.",
+      "si": "16×2 I2C LCD එක (ලිපිනය 0x27, A4 / A5 මත) සුබපැතුමක් සහ ආරම්භයේ සිට තත්පර පෙන්වයි. සෑම තත්පර 10 කට වරක් පසු ආලෝකය දැල්වේ.",
+      "ta": "16×2 I2C LCD (முகவரி 0x27, A4 / A5 இல்) வாழ்த்தையும் தொடக்கத்திலிருந்து வினாடிகளையும் காட்டும். 10 வினாடிக்கு ஒருமுறை பின்னொளி மின்னும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "lcd_init", "params": {"addr": "0x27", "cols": "16", "rows": "2"} },
+        { "type": "lcd_clear", "params": {} },
+        { "type": "lcd_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Hello!"} }]} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "lcd_set_cursor", "params": {"col": "0", "row": "1"} },
+        { "type": "lcd_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_div", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "millis", "params": {} }], "b": [
+            { "type": "math_number", "params": {"num": "1000"} }]} }]} },
+        { "type": "every_ms", "params": {"ms": "10000"}, "slots": {"children": [
+          { "type": "lcd_backlight", "params": {"state": "noBacklight"} },
+          { "type": "delay_ms", "params": {"ms": "300"} },
+          { "type": "lcd_backlight", "params": {"state": "backlight"} }]} },
+        { "type": "delay_ms", "params": {"ms": "200"} }]} }] }
+  ]
+}

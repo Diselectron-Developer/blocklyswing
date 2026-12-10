@@ -1,0 +1,59 @@
+{
+  "sig": "v1:ad5b7b37b8ec25edea92b72944db4379dfc87a7d1acb4fccac938217e79d7a9b",
+  "example": {
+    "title": {
+      "en": "BLE RC car (ESP32 + DRV8833)",
+      "si": "BLE RC කාර් (ESP32 + DRV8833)",
+      "ta": "BLE RC கார் (ESP32 + DRV8833)"
+    },
+    "description": {
+      "en": "Send F, B, L, R or S from a BLE terminal app (Android or iPhone). Two motors on a DRV8833 (left 25, 26 · right 27, 14). Stops when the phone disconnects.",
+      "si": "BLE ටර්මිනල් යෙදුමකින් (Android හෝ iPhone) F, B, L, R හෝ S යවන්න. DRV8833 හි මෝටර් දෙක (වම 25, 26 · දකුණ 27, 14). දුරකථනය විසන්ධි වූ විට නවතී.",
+      "ta": "BLE டெர்மினல் செயலியிலிருந்து (Android அல்லது iPhone) F, B, L, R அல்லது S அனுப்பு. DRV8833 இல் இரண்டு மோட்டார்கள் (இடம் 25, 26 · வலம் 27, 14). தொலைபேசி துண்டிக்கப்பட்டால் நிற்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP32 Dev Module",
+  "fqbn": "esp32:esp32:esp32",
+  "variables": {"cmd": "String"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "ble_uart", "params": {"name": "BlocklySwing Car"} },
+        { "type": "motor_drv8833", "params": {"name": "leftMotor", "in1": "25", "in2": "26"} },
+        { "type": "motor_drv8833", "params": {"name": "rightMotor", "in1": "27", "in2": "14"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_not", "params": {"a": "x"}, "inputs": {"a": [
+            { "type": "bt_connected", "params": {} }]} }]}, "slots": {"children": [
+          { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "stop", "speed": "0"} }]} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "bt_available", "params": {} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "cmd", "value": "x"}, "inputs": {"value": [
+            { "type": "bt_read_char", "params": {} }]} },
+          { "type": "if", "params": {"condition": "x", "condition1": "x", "condition2": "x", "condition3": "x", "condition4": "x"}, "mutation": {"elseIf": 4, "else": false}, "inputs": {"condition": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "F"} }]} }], "condition1": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "B"} }]} }], "condition2": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "L"} }]} }], "condition3": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "R"} }]} }], "condition4": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "cmd"} }], "b": [
+              { "type": "text", "params": {"text": "S"} }]} }]}, "slots": {"children": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "forward", "speed": "220"} }], "do1": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "backward", "speed": "220"} }], "do2": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "left", "speed": "180"} }], "do3": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "right", "speed": "180"} }], "do4": [
+            { "type": "car_drive", "params": {"left": "leftMotor", "right": "rightMotor", "move": "stop", "speed": "0"} }]} }]} }]} }] }
+  ]
+}

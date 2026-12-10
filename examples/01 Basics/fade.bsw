@@ -1,0 +1,36 @@
+{
+  "sig": "v1:3faf77b7c4bd2a0cd25c94830aba2b6319e2eea4ff85da8a18e203ec3e5f31f1",
+  "example": {
+    "title": {
+      "en": "Fade an LED",
+      "si": "LED එක ක්‍රමයෙන් දැල්වීම",
+      "ta": "LED ஐ மெல்ல ஒளிரச் செய்தல்"
+    },
+    "description": {
+      "en": "An LED (with a 220 Ω resistor) on PWM pin 9 slowly brightens and dims with analogWrite.",
+      "si": "PWM පින් 9 හි ඇති LED එක (220 Ω ප්‍රතිරෝධකයක් සමඟ) analogWrite මඟින් සෙමින් දීප්තිමත් වී අඳුරු වේ.",
+      "ta": "PWM பின் 9 இல் உள்ள LED (220 Ω மின்தடையுடன்) analogWrite மூலம் மெல்ல ஒளிர்ந்து மங்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "9", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "b", "from": "0", "to": "256", "step": "5"}, "slots": {"children": [
+          { "type": "analog_write", "params": {"pin": "9", "value": "b"} },
+          { "type": "delay_ms", "params": {"ms": "10"} }]} },
+        { "type": "for", "params": {"var": "b", "from": "0", "to": "256", "step": "5"}, "slots": {"children": [
+          { "type": "analog_write", "params": {"pin": "9", "value": "x"}, "inputs": {"value": [
+            { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_number", "params": {"num": "255"} }], "b": [
+              { "type": "var_get", "params": {"name": "b"} }]} }]} },
+          { "type": "delay_ms", "params": {"ms": "10"} }]} }]} }] }
+  ]
+}

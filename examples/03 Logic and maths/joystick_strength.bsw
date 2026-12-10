@@ -1,0 +1,52 @@
+{
+  "sig": "v1:e321557c2a5884f0879283d53bd854ebc67ba1d024fb9ce8f2b607ff8f8c14d9",
+  "example": {
+    "title": {
+      "en": "Joystick strength",
+      "si": "ජොයිස්ටික් ශක්තිය",
+      "ta": "ஜாய்ஸ்டிக் வலிமை"
+    },
+    "description": {
+      "en": "A joystick on A0 / A1: how far it is pushed (in any direction) sets the brightness of the LED on pin 9, using the square root of x² + y².",
+      "si": "A0 / A1 හි ජොයිස්ටික් එක: ඕනෑම දිශාවකට තල්ලු කළ දුර x² + y² හි වර්ගමූලය භාවිතයෙන් පින් 9 LED දීප්තිය සකසයි.",
+      "ta": "A0 / A1 இல் ஜாய்ஸ்டிக்: எந்தத் திசையிலும் தள்ளிய தூரம் x² + y² இன் வர்க்கமூலம் மூலம் பின் 9 LED இன் ஒளிர்வை அமைக்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"dx": "long", "dy": "long", "strength": "float"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "9", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "dx", "value": "x"}, "inputs": {"value": [
+          { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "analog_read", "params": {"pin": "A0"} }], "b": [
+            { "type": "math_number", "params": {"num": "512"} }]} }]} },
+        { "type": "var_assign", "params": {"name": "dy", "value": "x"}, "inputs": {"value": [
+          { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "analog_read", "params": {"pin": "A1"} }], "b": [
+            { "type": "math_number", "params": {"num": "512"} }]} }]} },
+        { "type": "var_assign", "params": {"name": "strength", "value": "x"}, "inputs": {"value": [
+          { "type": "math_sqrt", "params": {"a": "x"}, "inputs": {"a": [
+            { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_pow", "params": {"a": "x", "b": "2"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "dx"} }]} }], "b": [
+              { "type": "math_pow", "params": {"a": "x", "b": "2"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "dy"} }]} }]} }]} }]} },
+        { "type": "analog_write", "params": {"pin": "9", "value": "x"}, "inputs": {"value": [
+          { "type": "math_constrain", "params": {"val": "x", "lo": "0", "hi": "255"}, "inputs": {"val": [
+            { "type": "math_map", "params": {"val": "x", "in1": "0", "in2": "724", "out1": "0", "out2": "255"}, "inputs": {"val": [
+              { "type": "var_get", "params": {"name": "strength"} }]} }]} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_round", "params": {"a": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "strength"} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "50"} }]} }] }
+  ]
+}

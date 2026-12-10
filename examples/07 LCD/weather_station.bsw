@@ -1,0 +1,40 @@
+{
+  "sig": "v1:c4ee3a7328c1bd36546101ecec8a382a3d491e144ec8fb79cbf67c462c34d452",
+  "example": {
+    "title": {
+      "en": "Temperature and humidity on an LCD",
+      "si": "LCD එකේ උෂ්ණත්වය සහ ආර්ද්‍රතාව",
+      "ta": "LCD இல் வெப்பநிலை, ஈரப்பதம்"
+    },
+    "description": {
+      "en": "A DHT11 on pin 4 is read every 2 seconds; the I2C LCD shows the temperature and humidity.",
+      "si": "පින් 4 හි DHT11 තත්පර 2 කට වරක් කියවේ; I2C LCD එක උෂ්ණත්වය සහ ආර්ද්‍රතාව පෙන්වයි.",
+      "ta": "பின் 4 இல் உள்ள DHT11 இரண்டு வினாடிக்கு ஒருமுறை படிக்கப்படும்; I2C LCD வெப்பநிலையையும் ஈரப்பதத்தையும் காட்டும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "dht_init", "params": {"type": "DHT11", "pin": "4"} },
+        { "type": "lcd_init", "params": {"addr": "0x27", "cols": "16", "rows": "2"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "lcd_clear", "params": {} },
+        { "type": "lcd_set_cursor", "params": {"col": "0", "row": "0"} },
+        { "type": "lcd_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "text", "params": {"text": "Temp C: "} }], "b": [
+            { "type": "dht_temp", "params": {} }]} }]} },
+        { "type": "lcd_set_cursor", "params": {"col": "0", "row": "1"} },
+        { "type": "lcd_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "text", "params": {"text": "Humidity %: "} }], "b": [
+            { "type": "dht_hum", "params": {} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "2000"} }]} }] }
+  ]
+}

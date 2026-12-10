@@ -1,0 +1,62 @@
+{
+  "sig": "v1:5a4abe0f56e3e6cb594958013e1f139f94f808e10962485f9b0f4d51d4d06bd1",
+  "example": {
+    "title": {
+      "en": "Loops: count, skip and stop",
+      "si": "ලූප: ගණන් කිරීම, මඟ හැරීම, නැවැත්වීම",
+      "ta": "சுழற்சிகள்: எண்ணு, தவிர், நிறுத்து"
+    },
+    "description": {
+      "en": "Waits for the button on pin 2, then counts to 20 skipping multiples of 3 (continue) and stopping at 15 (break). Also shows while and do … while.",
+      "si": "පින් 2 බොත්තම බලා සිට, 3 හි ගුණාකාර මඟ හරිමින් (continue) 20 දක්වා ගණන් කර 15 දී නවතී (break). while සහ do … while ද පෙන්වයි.",
+      "ta": "பின் 2 பொத்தானுக்குக் காத்திருந்து, 3 இன் மடங்குகளைத் தவிர்த்து (continue) 20 வரை எண்ணி 15 இல் நிற்கும் (break). while, do … while ஐயும் காட்டும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"left": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Press the button"} }]} },
+        { "type": "while", "params": {"condition": "x"}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "digital_read_value", "params": {"pin": "2"} }], "b": [
+            { "type": "logic_highlow", "params": {"value": "HIGH"} }]} }]}, "slots": {"children": [
+          { "type": "delay_ms", "params": {"ms": "10"} }]} },
+        { "type": "for", "params": {"var": "i", "from": "1", "to": "21", "step": "1"}, "slots": {"children": [
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_mod", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "var_get", "params": {"name": "i"} }], "b": [
+                { "type": "math_number", "params": {"num": "3"} }]} }], "b": [
+              { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+            { "type": "continue", "params": {} }]} },
+          { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+            { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "i"} }], "b": [
+              { "type": "math_number", "params": {"num": "15"} }]} }]}, "slots": {"children": [
+            { "type": "break", "params": {} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "i"} }]} }]} },
+        { "type": "var_assign", "params": {"name": "left", "value": "3"} },
+        { "type": "do_while", "params": {"condition": "x"}, "inputs": {"condition": [
+          { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "left"} }], "b": [
+            { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "Done in "} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "left"} }]} },
+          { "type": "var_decrement", "params": {"name": "left"} },
+          { "type": "delay_ms", "params": {"ms": "500"} }]} }]} }] }
+  ]
+}

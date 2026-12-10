@@ -1,0 +1,34 @@
+{
+  "sig": "v1:83e4e7f28a7f7b78185827a6b2e8cc8040e8771906322777f73658852111741c",
+  "example": {
+    "title": {
+      "en": "Stepper turned by buttons",
+      "si": "බොත්තම් මඟින් ස්ටෙපරය කැරකීම",
+      "ta": "பொத்தான்களால் ஸ்டெப்பர் திருப்பம்"
+    },
+    "description": {
+      "en": "Hold the button on pin 2 to turn the 28BYJ-48 one way, pin 3 for the other way.",
+      "si": "28BYJ-48 එක පැත්තකට කැරකීමට පින් 2 බොත්තම, අනෙක් පැත්තට පින් 3 බොත්තම ඔබාගෙන සිටින්න.",
+      "ta": "28BYJ-48 ஐ ஒரு பக்கம் திருப்ப பின் 2 பொத்தானையும், மறுபக்கம் பின் 3 ஐயும் அழுத்திப் பிடி."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "stepper_init", "params": {"name": "stepper", "steps": "2048", "p1": "8", "p2": "9", "p3": "10", "p4": "11"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "pin_mode", "params": {"pin": "3", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x", "condition1": "x"}, "mutation": {"elseIf": 1, "else": false}, "inputs": {"condition": [
+          { "type": "button_held", "params": {"pin": "2"} }], "condition1": [
+          { "type": "button_held", "params": {"pin": "3"} }]}, "slots": {"children": [
+          { "type": "stepper_step", "params": {"name": "stepper", "steps": "32"} }], "do1": [
+          { "type": "stepper_step", "params": {"name": "stepper", "steps": "-32"} }]} }]} }] }
+  ]
+}

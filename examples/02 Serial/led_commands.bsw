@@ -1,0 +1,50 @@
+{
+  "sig": "v1:04fdb7d9cfd2ac6082554443997556293ed2f0505b1bde86a7aed88b25f0967a",
+  "example": {
+    "title": {
+      "en": "LED commands from the Serial Monitor",
+      "si": "Serial Monitor වෙතින් LED විධාන",
+      "ta": "Serial Monitor இலிருந்து LED கட்டளைகள்"
+    },
+    "description": {
+      "en": "Type n (on), f (off) or b (blink) in the Serial Monitor and press Send.",
+      "si": "Serial Monitor හි n (දල්වන්න), f (නිවන්න) හෝ b (දැල්වීම) ටයිප් කර Send ඔබන්න.",
+      "ta": "Serial Monitor இல் n (எரி), f (அணை) அல்லது b (மின்னு) தட்டச்சு செய்து Send அழுத்து."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"command": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Send n, f or b"} }]} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "serial_available", "params": {} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "command", "value": "x"}, "inputs": {"value": [
+            { "type": "serial_read", "params": {} }]} },
+          { "type": "switch", "params": {"value": "command", "case1": "'n'", "case2": "'f'", "case3": "'b'"}, "mutation": {"cases": 3, "default": true}, "slots": {"case1": [
+            { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} },
+            { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+              { "type": "text", "params": {"text": "On"} }]} }], "case2": [
+            { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} },
+            { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+              { "type": "text", "params": {"text": "Off"} }]} }], "case3": [
+            { "type": "repeat", "params": {"times": "5"}, "slots": {"children": [
+              { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} },
+              { "type": "delay_ms", "params": {"ms": "150"} },
+              { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} },
+              { "type": "delay_ms", "params": {"ms": "150"} }]} }], "default": [
+            { "type": "if", "params": {"condition": "command != '\\n' && command != '\\r'"}, "mutation": {"elseIf": 0, "else": false}, "slots": {"children": [
+              { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+                { "type": "text", "params": {"text": "Send n, f or b"} }]} }]} }]} }]} }]} }] }
+  ]
+}

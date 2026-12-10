@@ -1,0 +1,46 @@
+{
+  "sig": "v1:89db6be7d5541426813d838af68f121db0234f6f7771c903ced0c827040abab1",
+  "name": "Otto DIY (Nano)",
+  "fqbn": "arduino:avr:nano:cpu=atmega328",
+  "servoHeader": "Servo.h",
+  "includes": [],
+  "defines": [],
+  "pins": {
+    "digital": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "LED_BUILTIN"
+    ],
+    "analog": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+    ],
+    "pwm": [
+      "3",
+      "5",
+      "6",
+      "9",
+      "10",
+      "11"
+    ]
+  },
+  "hideCategories": ["WiFi", "ESP32 Bluetooth"]
+}

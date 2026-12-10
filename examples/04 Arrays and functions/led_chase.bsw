@@ -1,0 +1,35 @@
+{
+  "sig": "v1:cf187a8996c2c2668e8ab2c63f4d940940b5bdff4b94eaf2e35aa67d53641368",
+  "example": {
+    "title": {
+      "en": "LED chase",
+      "si": "LED පන්තිය",
+      "ta": "LED துரத்தல்"
+    },
+    "description": {
+      "en": "Five LEDs on pins 2–6, listed in an array, light up one after another. 'for each' sets all their pins up.",
+      "si": "අරාවක ලැයිස්තුගත කළ පින් 2–6 හි LED පහ එකින් එක දැල්වේ. 'for each' ඒවායේ සියලු පින් සකසයි.",
+      "ta": "அணியில் பட்டியலிட்ட பின் 2–6 இல் உள்ள ஐந்து LED கள் ஒன்றன்பின் ஒன்றாக எரியும். 'for each' அவற்றின் பின்களை அமைக்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "array_init", "params": {"type": "int", "name": "leds", "values": "2, 3, 4, 5, 6"} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "for_each", "params": {"item": "p", "array": "leds"}, "slots": {"children": [
+          { "type": "pin_mode", "params": {"pin": "p", "mode": "OUTPUT"} }]} }]} }] },
+    { "x": 40, "y": 320, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "for", "params": {"var": "i", "from": "0", "to": "5", "step": "1"}, "inputs": {"to": [
+          { "type": "array_length", "params": {"name": "leds"} }]}, "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "leds[i]", "value": "HIGH"} },
+          { "type": "delay_ms", "params": {"ms": "120"} },
+          { "type": "digital_write", "params": {"pin": "leds[i]", "value": "LOW"} }]} }]} }] }
+  ]
+}

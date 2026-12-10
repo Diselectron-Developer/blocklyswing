@@ -1,0 +1,25 @@
+{
+  "sig": "v1:8e62c81e655257c410937029a915568ba9941412b258225c939577691e53dc80",
+  "category": "Sensors",
+  "color": "#7CB342",
+  "blocks": [
+    { "type": "dht_init", "label": "DHT sensor {type} on pin {pin}", "shape": "statement", "includes": ["DHT.h"], "globals": ["DHT dht({pin}, {type});"], "tooltip": "Put in setup(). Needs the Adafruit DHT library",
+      "params": [{"name":"type","type":"dropdown","default":"DHT11","options":["DHT11","DHT22"]},{"name":"pin","type":"pin","default":"4","pins":"digital"}],
+      "code": "dht.begin();" },
+    { "type": "dht_temp", "label": "temperature \u00b0C", "shape": "expression", "includes": ["DHT.h"], "output": "Number",
+      "params": [],
+      "code": "dht.readTemperature()" },
+    { "type": "dht_hum", "label": "humidity %", "shape": "expression", "includes": ["DHT.h"], "output": "Number",
+      "params": [],
+      "code": "dht.readHumidity()" },
+    { "type": "ultrasonic", "label": "distance cm trig {pin} echo {echo}", "shape": "expression", "helpers": ["// Distance in cm from an HC-SR04 style sensor (-1 = no echo)\nlong readDistanceCm(int trigPin, int echoPin) {\n  pinMode(trigPin, OUTPUT);\n  pinMode(echoPin, INPUT);\n  digitalWrite(trigPin, LOW);\n  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  long us = pulseIn(echoPin, HIGH, 30000UL);\n  return us == 0 ? -1 : us / 58;\n}"], "output": "Number", "tooltip": "HC-SR04 ultrasonic sensor; -1 means no echo",
+      "params": [{"name":"pin","type":"pin","default":"9","pins":"digital"},{"name":"echo","type":"pin","default":"10"}],
+      "code": "readDistanceCm({pin}, {echo})" },
+    { "type": "button_pressed", "label": "button {pin} pressed", "shape": "expression", "helpers": ["// Debounced button wired to GND (INPUT_PULLUP). True once per press.\nbool buttonPressed(uint8_t pin) {\n  static uint8_t pins[8];\n  static uint8_t count = 0;\n  static bool stable[8], last[8];\n  static unsigned long changedAt[8];\n  uint8_t i = 0;\n  while (i < count && pins[i] != pin) i++;\n  if (i == count) {\n    if (count == 8) return false;\n    pins[count] = pin;\n    pinMode(pin, INPUT_PULLUP);\n    stable[count] = last[count] = HIGH;\n    changedAt[count] = millis();\n    count++;\n  }\n  bool r = digitalRead(pin);\n  if (r != last[i]) {\n    last[i] = r;\n    changedAt[i] = millis();\n  }\n  if (millis() - changedAt[i] > 30 && r != stable[i]) {\n    stable[i] = r;\n    return r == LOW;\n  }\n  return false;\n}"], "output": "Boolean", "tooltip": "Debounced: true once per press. Wire the button between the pin and GND",
+      "params": [{"name":"pin","type":"pin","default":"2","pins":"digital"}],
+      "code": "buttonPressed({pin})" },
+    { "type": "button_held", "label": "button {pin} held down", "shape": "expression", "output": "Boolean", "tooltip": "Use with pinMode INPUT_PULLUP (or the 'pressed' block)",
+      "params": [{"name":"pin","type":"pin","default":"2","pins":"digital"}],
+      "code": "(digitalRead({pin}) == LOW)" }
+  ]
+}

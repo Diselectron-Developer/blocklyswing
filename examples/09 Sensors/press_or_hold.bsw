@@ -1,0 +1,42 @@
+{
+  "sig": "v1:4ff628afe336c70d07b9226231567386fe38a7bc007130138f825f8d3cff75a9",
+  "example": {
+    "title": {
+      "en": "Press or hold?",
+      "si": "එබීම ද රඳවා තබාගැනීම ද?",
+      "ta": "அழுத்தமா பிடிப்பா?"
+    },
+    "description": {
+      "en": "'button pressed' is true once per press (counts presses on pin 2); 'button held' is true all the time it is down (lights the LED for pin 3).",
+      "si": "'button pressed' එක් එබීමකට එක් වරක් සත්‍යයි (පින් 2 එබීම් ගණන් කරයි); 'button held' ඔබා සිටින තාක් සත්‍යයි (පින් 3 සඳහා LED දල්වයි).",
+      "ta": "'button pressed' ஒரு அழுத்தத்துக்கு ஒருமுறை உண்மை (பின் 2 அழுத்தங்களை எண்ணும்); 'button held' அழுத்தியிருக்கும் வரை உண்மை (பின் 3 க்கு LED எரியும்)."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"presses": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "pin_mode", "params": {"pin": "3", "mode": "INPUT_PULLUP"} },
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "button_pressed", "params": {"pin": "2"} }]}, "slots": {"children": [
+          { "type": "var_increment", "params": {"name": "presses"} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text", "params": {"text": "Presses: "} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "var_get", "params": {"name": "presses"} }]} }]} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "button_held", "params": {"pin": "3"} }]}, "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} }], "else": [
+          { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} }]} }]} }] }
+  ]
+}

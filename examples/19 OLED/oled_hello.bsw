@@ -1,0 +1,46 @@
+{
+  "sig": "v1:9a1ff61157d6ebe35148e4d1b806817e3fc9eaa44be1fea7f2463c0727b89671",
+  "example": {
+    "title": {
+      "en": "Hello on an OLED",
+      "si": "OLED එකේ ආයුබෝවන්",
+      "ta": "OLED இல் வணக்கம்"
+    },
+    "description": {
+      "en": "A 128×64 SSD1306 OLED (I2C 0x3C) shows a big title, then the seconds and the value of A0. Needs the Adafruit SSD1306 library (offered for install).",
+      "si": "128×64 SSD1306 OLED එකක් (I2C 0x3C) විශාල මාතෘකාවක්, පසුව තත්පර සහ A0 අගය පෙන්වයි. Adafruit SSD1306 පුස්තකාලය අවශ්‍යයි (ස්ථාපනයට ඉදිරිපත් කරයි).",
+      "ta": "128×64 SSD1306 OLED (I2C 0x3C) பெரிய தலைப்பையும், பின் வினாடிகளையும் A0 மதிப்பையும் காட்டும். Adafruit SSD1306 நூலகம் தேவை (நிறுவ முன்வரும்)."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "oled_init", "params": {"w": "128", "h": "64", "addr": "0x3C"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "oled_clear", "params": {} },
+        { "type": "oled_text_size", "params": {"s": "2"} },
+        { "type": "oled_cursor", "params": {"x": "0", "y": "0"} },
+        { "type": "oled_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Hello!"} }]} },
+        { "type": "oled_text_size", "params": {"s": "1"} },
+        { "type": "oled_cursor", "params": {"x": "0", "y": "24"} },
+        { "type": "oled_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Seconds: "} }]} },
+        { "type": "oled_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_div", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "millis", "params": {} }], "b": [
+            { "type": "math_number", "params": {"num": "1000"} }]} }]} },
+        { "type": "oled_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "A0: "} }]} },
+        { "type": "oled_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "analog_read", "params": {"pin": "A0"} }]} },
+        { "type": "oled_show", "params": {} },
+        { "type": "delay_ms", "params": {"ms": "250"} }]} }] }
+  ]
+}

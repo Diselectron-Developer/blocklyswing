@@ -1,0 +1,31 @@
+{
+  "sig": "v1:ce14a00319958f2f225e671fbda0c9790ed1e14c89272b25aebaba8488debbcf",
+  "example": {
+    "title": {
+      "en": "DC motor speed from a knob (L298N)",
+      "si": "නොබයෙන් DC මෝටර් වේගය (L298N)",
+      "ta": "குமிழிலிருந்து DC மோட்டார் வேகம் (L298N)"
+    },
+    "description": {
+      "en": "A potentiometer on A0 runs the motor on an L298N (IN1 7, IN2 8, EN 5): middle = stop, left = backward, right = forward.",
+      "si": "A0 විභවමානය L298N හි (IN1 7, IN2 8, EN 5) මෝටරය ධාවනය කරයි: මැද = නවතී, වම = පසුපසට, දකුණ = ඉදිරියට.",
+      "ta": "A0 மின்னழுத்தமானி L298N (IN1 7, IN2 8, EN 5) மோட்டாரை இயக்கும்: நடு = நிறுத்து, இடம் = பின்னால், வலம் = முன்னால்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "motor_l298n", "params": {"name": "motorA", "in1": "7", "in2": "8", "en": "5"} }]} }] },
+    { "x": 40, "y": 158, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "motor_speed", "params": {"name": "motorA", "speed": "x"}, "inputs": {"speed": [
+          { "type": "math_map", "params": {"val": "x", "in1": "0", "in2": "1023", "out1": "-255", "out2": "255"}, "inputs": {"val": [
+            { "type": "analog_read", "params": {"pin": "A0"} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "20"} }]} }] }
+  ]
+}

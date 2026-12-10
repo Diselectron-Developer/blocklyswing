@@ -1,0 +1,55 @@
+{
+  "sig": "v1:93b03136de50203e27ea301b4b7d5d37bbb1669e58b31059dbf0a78dbd1f1f8a",
+  "example": {
+    "title": {
+      "en": "Breathing LEDs",
+      "si": "හුස්ම ගන්නා LED",
+      "ta": "சுவாசிக்கும் LED கள்"
+    },
+    "description": {
+      "en": "Two LEDs on pins 9 and 10 glow up and down smoothly, one following a sine wave and the other a cosine.",
+      "si": "පින් 9 සහ 10 හි LED දෙක සයින් සහ කොසයින් තරංග අනුව සුමටව දීප්තිමත් වී අඳුරු වේ.",
+      "ta": "பின் 9, 10 இல் உள்ள இரண்டு LED கள் சைன், கொசைன் அலைகளைப் பின்பற்றி மென்மையாக ஒளிர்ந்து மங்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_float", "params": {"name": "angle", "value": "0.0"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "9", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "10", "mode": "OUTPUT"} }]} }] },
+    { "x": 40, "y": 286, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "analog_write", "params": {"pin": "9", "value": "x"}, "inputs": {"value": [
+          { "type": "math_round", "params": {"a": "x"}, "inputs": {"a": [
+            { "type": "math_mul", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "math_sin", "params": {"a": "x"}, "inputs": {"a": [
+                  { "type": "var_get", "params": {"name": "angle"} }]} }], "b": [
+                { "type": "math_number", "params": {"num": "1"} }]} }], "b": [
+              { "type": "math_number", "params": {"num": "127"} }]} }]} }]} },
+        { "type": "analog_write", "params": {"pin": "10", "value": "x"}, "inputs": {"value": [
+          { "type": "math_round", "params": {"a": "x"}, "inputs": {"a": [
+            { "type": "math_mul", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                { "type": "math_cos", "params": {"a": "x"}, "inputs": {"a": [
+                  { "type": "var_get", "params": {"name": "angle"} }]} }], "b": [
+                { "type": "math_number", "params": {"num": "1"} }]} }], "b": [
+              { "type": "math_number", "params": {"num": "127"} }]} }]} }]} },
+        { "type": "var_change", "params": {"name": "angle", "delta": "0.05"} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_gt", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "angle"} }], "b": [
+            { "type": "math_mul", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "math_number", "params": {"num": "2"} }], "b": [
+              { "type": "math_constant", "params": {"c": "PI"} }]} }]} }]}, "slots": {"children": [
+          { "type": "var_assign", "params": {"name": "angle", "value": "0"} }]} },
+        { "type": "delay_ms", "params": {"ms": "20"} }]} }] }
+  ]
+}

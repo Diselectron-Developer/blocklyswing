@@ -1,0 +1,34 @@
+{
+  "sig": "v1:f263f529ad4e383e14336c7fa2264e0f9f9c9cea92f9c7d72b1343fb7f7e4fbb",
+  "example": {
+    "title": {
+      "en": "Calibrate Otto",
+      "si": "Otto ක්‍රමාංකනය",
+      "ta": "Otto அளவுதிருத்தம்"
+    },
+    "description": {
+      "en": "If Otto doesn't stand straight at home, change the trims until it does (small numbers, in degrees), upload, then press the button on A0 to save them for good.",
+      "si": "Otto නිවසේදී කෙළින් නොසිටී නම්, එසේ වන තෙක් trims (අංශක වලින් කුඩා අංක) වෙනස් කර, උඩුගත කර, ඒවා ස්ථිරව සුරැකීමට A0 බොත්තම ඔබන්න.",
+      "ta": "Otto நேராக நிற்காவிட்டால், நிற்கும் வரை trims ஐ (சிறு கோண எண்கள்) மாற்றி, பதிவேற்றி, அவற்றை நிரந்தரமாகச் சேமிக்க A0 பொத்தானை அழுத்து."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Otto DIY (Nano)",
+  "fqbn": "arduino:avr:nano:cpu=atmega328",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "otto_init", "params": {"yll": "2", "ylr": "3", "yfl": "4", "yfr": "5", "buzz": "13"} },
+        { "type": "otto_trims", "params": {"yl": "0", "yr": "0", "rl": "0", "rr": "0"} },
+        { "type": "otto_home", "params": {} },
+        { "type": "pin_mode", "params": {"pin": "A0", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 260, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "button_pressed", "params": {"pin": "A0"} }]}, "slots": {"children": [
+          { "type": "otto_save_trims", "params": {} },
+          { "type": "otto_sing", "params": {"song": "S_happy"} }]} }]} }] }
+  ]
+}

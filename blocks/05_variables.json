@@ -1,0 +1,31 @@
+{
+  "sig": "v1:842f92e70db92ff20f4568500206faae60ac91ebcb1470d88ae9bc616d1d8b19",
+  "category": "Variables",
+  "color": "#00BCD4",
+  "blocks": [
+    { "type": "var_get", "label": "{name}", "shape": "expression",
+      "params": [{"name":"name","type":"variable","default":""}],
+      "code": "{name}" },
+    { "type": "var_assign", "label": "set {name} to {value}", "shape": "statement",
+      "params": [{"name":"name","type":"variable","default":""},{"name":"value","type":"expression","default":"0"}],
+      "code": "{name} = {value};" },
+    { "type": "var_change", "label": "change {name} by {delta}", "shape": "statement",
+      "params": [{"name":"name","type":"variable","default":""},{"name":"delta","type":"expression","default":"1","check":"Number"}],
+      "code": "{name} += {delta};" },
+    { "type": "var_increment", "label": "{name} ++", "shape": "statement",
+      "params": [{"name":"name","type":"variable","default":""}],
+      "code": "{name}++;" },
+    { "type": "var_decrement", "label": "{name} --", "shape": "statement",
+      "params": [{"name":"name","type":"variable","default":""}],
+      "code": "{name}--;" },
+    { "type": "var_int", "label": "int {name} = {value}", "shape": "statement", "global": true, "tooltip": "Declares a variable. At top level it becomes a global.",
+      "params": [{"name":"name","type":"text","default":"myVar"},{"name":"value","type":"expression","default":"0","check":"Number"}],
+      "code": "int {name} = {value};" },
+    { "type": "var_float", "label": "float {name} = {value}", "shape": "statement", "global": true,
+      "params": [{"name":"name","type":"text","default":"myFloat"},{"name":"value","type":"expression","default":"0.0","check":"Number"}],
+      "code": "float {name} = {value};" },
+    { "type": "var_bool", "label": "bool {name} = {value}", "shape": "statement", "global": true,
+      "params": [{"name":"name","type":"text","default":"flag"},{"name":"value","type":"dropdown","default":"false","options":["true","false"]}],
+      "code": "bool {name} = {value};" }
+  ]
+}

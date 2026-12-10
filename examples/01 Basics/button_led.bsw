@@ -1,0 +1,34 @@
+{
+  "sig": "v1:8f4b9ccd7a993bb8607623382d053dd73a5063bb07d6fef34b99f73a46f83554",
+  "example": {
+    "title": {
+      "en": "Button lights the LED",
+      "si": "බොත්තමෙන් LED දැල්වීම",
+      "ta": "பொத்தான் LED ஐ எரிக்கும்"
+    },
+    "description": {
+      "en": "A push button between pin 2 and GND lights the built-in LED while it is held. INPUT_PULLUP means no resistor is needed.",
+      "si": "පින් 2 සහ GND අතර ඇති බොත්තම ඔබා සිටින තාක් ඇතුළත් LED එක දැල්වේ. INPUT_PULLUP නිසා ප්‍රතිරෝධකයක් අවශ්‍ය නැත.",
+      "ta": "பின் 2 க்கும் GND க்கும் இடையிலான பொத்தானை அழுத்தியிருக்கும் வரை உள்ளமைந்த LED எரியும். INPUT_PULLUP இருப்பதால் மின்தடை தேவையில்லை."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "LED_BUILTIN", "mode": "OUTPUT"} },
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": true}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "digital_read_value", "params": {"pin": "2"} }], "b": [
+            { "type": "logic_highlow", "params": {"value": "LOW"} }]} }]}, "slots": {"children": [
+          { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "HIGH"} }], "else": [
+          { "type": "digital_write", "params": {"pin": "LED_BUILTIN", "value": "LOW"} }]} }]} }] }
+  ]
+}

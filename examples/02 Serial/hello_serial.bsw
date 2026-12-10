@@ -1,0 +1,38 @@
+{
+  "sig": "v1:ebfcae0b12afd2dae83e224863cf161b73c964aaa4c61bad6d305203066cb917",
+  "example": {
+    "title": {
+      "en": "Hello, Serial Monitor",
+      "si": "ආයුබෝවන්, Serial Monitor",
+      "ta": "வணக்கம், Serial Monitor"
+    },
+    "description": {
+      "en": "Prints a greeting once, then how many seconds the board has been running. Open the Serial Monitor at 9600 baud.",
+      "si": "එක් වරක් සුබපැතුමක් මුද්‍රණය කර, පසුව බෝඩ් එක ක්‍රියාත්මක වූ තත්පර ගණන පෙන්වයි. Serial Monitor එක 9600 baud හි විවෘත කරන්න.",
+      "ta": "ஒருமுறை வாழ்த்தை அச்சிட்டு, பின் பலகை இயங்கிய வினாடிகளைக் காட்டும். Serial Monitor ஐ 9600 baud இல் திற."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Hello from BlocklySwing!"} }]} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": "Running for "} }]} },
+        { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "math_div", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "millis", "params": {} }], "b": [
+            { "type": "math_number", "params": {"num": "1000"} }]} }]} },
+        { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+          { "type": "text", "params": {"text": " s"} }]} },
+        { "type": "delay_ms", "params": {"ms": "1000"} }]} }] }
+  ]
+}

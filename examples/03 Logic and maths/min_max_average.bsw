@@ -1,0 +1,79 @@
+{
+  "sig": "v1:0ea31cb997dbc022000252203bf2beccbff82f147c6a612ed8d250dbf4f1912e",
+  "example": {
+    "title": {
+      "en": "Lowest, highest and average",
+      "si": "අවම, උපරිම සහ සාමාන්‍යය",
+      "ta": "குறைந்த, அதிக, சராசரி"
+    },
+    "description": {
+      "en": "Reads A0 ten times a second and keeps the lowest and highest values seen, and a running average. Prints them every second.",
+      "si": "A0 තත්පරයට දස වරක් කියවා අවම සහ උපරිම අගයන් සහ සාමාන්‍යය තබා ගනී. ඒවා තත්පරයකට වරක් මුද්‍රණය කරයි.",
+      "ta": "A0 ஐ வினாடிக்கு பத்து முறை படித்து, குறைந்த, அதிக மதிப்புகளையும் சராசரியையும் வைத்திருக்கும். ஒவ்வொரு வினாடியும் அச்சிடும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"reading": "int", "count": "long"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "var_int", "params": {"name": "lowest", "value": "1023"} }] },
+    { "x": 40, "y": 124, "blocks": [
+      { "type": "var_int", "params": {"name": "highest", "value": "0"} }] },
+    { "x": 40, "y": 218, "blocks": [
+      { "type": "var_float", "params": {"name": "average", "value": "0.0"} }] },
+    { "x": 40, "y": 312, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "serial_begin", "params": {"baud": "9600"} }]} }] },
+    { "x": 40, "y": 440, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "var_assign", "params": {"name": "reading", "value": "x"}, "inputs": {"value": [
+          { "type": "analog_read", "params": {"pin": "A0"} }]} },
+        { "type": "var_assign", "params": {"name": "lowest", "value": "x"}, "inputs": {"value": [
+          { "type": "math_min", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "lowest"} }], "b": [
+            { "type": "var_get", "params": {"name": "reading"} }]} }]} },
+        { "type": "var_assign", "params": {"name": "highest", "value": "x"}, "inputs": {"value": [
+          { "type": "math_max", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "var_get", "params": {"name": "highest"} }], "b": [
+            { "type": "var_get", "params": {"name": "reading"} }]} }]} },
+        { "type": "var_assign", "params": {"name": "average", "value": "x"}, "inputs": {"value": [
+          { "type": "math_add", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "math_mul", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "average"} }], "b": [
+              { "type": "math_number", "params": {"num": "0.9"} }]} }], "b": [
+            { "type": "math_mul", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "reading"} }], "b": [
+              { "type": "math_number", "params": {"num": "0.1"} }]} }]} }]} },
+        { "type": "var_increment", "params": {"name": "count"} },
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "logic_eq", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "math_mod", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "count"} }], "b": [
+              { "type": "math_number", "params": {"num": "10"} }]} }], "b": [
+            { "type": "math_number", "params": {"num": "0"} }]} }]}, "slots": {"children": [
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "text", "params": {"text": "min "} }], "b": [
+              { "type": "var_get", "params": {"name": "lowest"} }]} }]} },
+          { "type": "serial_print", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "text", "params": {"text": "  max "} }], "b": [
+              { "type": "var_get", "params": {"name": "highest"} }]} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "text", "params": {"text": "  avg "} }], "b": [
+              { "type": "var_get", "params": {"name": "average"} }]} }]} },
+          { "type": "serial_println", "params": {"value": "x"}, "inputs": {"value": [
+            { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "text", "params": {"text": "spread "} }], "b": [
+              { "type": "math_abs", "params": {"a": "x"}, "inputs": {"a": [
+                { "type": "math_sub", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+                  { "type": "var_get", "params": {"name": "lowest"} }], "b": [
+                  { "type": "var_get", "params": {"name": "highest"} }]} }]} }]} }]} }]} },
+        { "type": "delay_ms", "params": {"ms": "100"} }]} }] }
+  ]
+}

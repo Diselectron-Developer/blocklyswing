@@ -1,0 +1,51 @@
+{
+  "sig": "v1:820e60f59fbca65e3e631391edd28d0f7e5cd6f1ce76860c80ff66dcd8e3e313",
+  "example": {
+    "title": {
+      "en": "Robot eyes (16x8 matrix)",
+      "si": "රොබෝ ඇස් (16x8 matrix)",
+      "ta": "ரோபோ கண்கள் (16x8 மேட்ரிக்ஸ்)"
+    },
+    "description": {
+      "en": "An HT16K33 16x8 matrix on SDA / SCL (like Otto's eyes) looks around, blinks, smiles, falls asleep and says hello.",
+      "si": "SDA / SCL මත HT16K33 16x8 matrix එකක් (Otto ගේ ඇස් වැනි) වටපිට බලා, ඇසිපිය හෙළා, සිනාසී, නින්දට ගොස් ආයුබෝවන් කියයි.",
+      "ta": "SDA / SCL இல் HT16K33 16x8 மேட்ரிக்ஸ் (Otto வின் கண்கள் போல) சுற்றிப் பார்த்து, இமைத்து, புன்னகைத்து, தூங்கி, வணக்கம் சொல்லும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "eyes_init", "params": {"addr": "0x70", "rot": "1"} },
+        { "type": "eyes_brightness", "params": {"b": "6"} }]} }] },
+    { "x": 40, "y": 192, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "eyes_look", "params": {"look": "open"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "eyes_look", "params": {"look": "left"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "eyes_look", "params": {"look": "right"} },
+        { "type": "delay_ms", "params": {"ms": "500"} },
+        { "type": "eyes_look", "params": {"look": "up"} },
+        { "type": "delay_ms", "params": {"ms": "400"} },
+        { "type": "eyes_look", "params": {"look": "down"} },
+        { "type": "delay_ms", "params": {"ms": "400"} },
+        { "type": "eyes_blink", "params": {} },
+        { "type": "delay_ms", "params": {"ms": "400"} },
+        { "type": "eyes_look", "params": {"look": "happy"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "eyes_look", "params": {"look": "heart"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "eyes_look", "params": {"look": "sad"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "eyes_look", "params": {"look": "sleepy"} },
+        { "type": "delay_ms", "params": {"ms": "600"} },
+        { "type": "eyes_look", "params": {"look": "closed"} },
+        { "type": "delay_ms", "params": {"ms": "800"} },
+        { "type": "eyes_text", "params": {"text": "\"Hello!\"", "speed": "50"} }]} }] }
+  ]
+}

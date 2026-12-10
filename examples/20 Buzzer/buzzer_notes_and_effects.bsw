@@ -1,0 +1,47 @@
+{
+  "sig": "v1:87d99587c400bc7b0f7027235a5d3a2dbe4f42de6520135ec414285c141f6a07",
+  "example": {
+    "title": {
+      "en": "Notes, beeps and sound effects",
+      "si": "ස්වර, බීප් සහ ශබ්ද ප්‍රයෝග",
+      "ta": "ஸ்வரங்கள், பீப்கள், ஒலி விளைவுகள்"
+    },
+    "description": {
+      "en": "The button on pin 2 plays the next sound effect; between them the buzzer on pin 8 plays a short run of notes and beeps.",
+      "si": "පින් 2 බොත්තම ඊළඟ ශබ්ද ප්‍රයෝගය වාදනය කරයි; ඒ අතර පින් 8 බසරය කෙටි ස්වර පෙළක් සහ බීප් වාදනය කරයි.",
+      "ta": "பின் 2 பொத்தான் அடுத்த ஒலி விளைவை வாசிக்கும்; இடையே பின் 8 பஸர் சிறு ஸ்வர வரிசையையும் பீப்களையும் வாசிக்கும்."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "Arduino Uno",
+  "fqbn": "arduino:avr:uno",
+  "variables": {"fx": "int"},
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "pin_mode", "params": {"pin": "2", "mode": "INPUT_PULLUP"} },
+        { "type": "buzz_note", "params": {"pin": "8", "note": "C5", "ms": "150"} },
+        { "type": "buzz_note", "params": {"pin": "8", "note": "E5", "ms": "150"} },
+        { "type": "buzz_note", "params": {"pin": "8", "note": "REST", "ms": "150"} },
+        { "type": "buzz_note", "params": {"pin": "8", "note": "G5", "ms": "300"} },
+        { "type": "buzz_beep", "params": {"pin": "8", "times": "2"} }]} }] },
+    { "x": 40, "y": 328, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "if", "params": {"condition": "x"}, "mutation": {"elseIf": 0, "else": false}, "inputs": {"condition": [
+          { "type": "button_pressed", "params": {"pin": "2"} }]}, "slots": {"children": [
+          { "type": "var_increment", "params": {"name": "fx"} },
+          { "type": "switch", "params": {"value": "x", "case1": "0", "case2": "1", "case3": "2", "case4": "3", "case5": "4", "case6": "5"}, "mutation": {"cases": 6, "default": true}, "inputs": {"value": [
+            { "type": "math_mod", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+              { "type": "var_get", "params": {"name": "fx"} }], "b": [
+              { "type": "math_number", "params": {"num": "7"} }]} }]}, "slots": {"case1": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "siren"} }], "case2": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "rise"} }], "case3": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "fall"} }], "case4": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "laser"} }], "case5": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "success"} }], "case6": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "error"} }], "default": [
+            { "type": "buzz_effect", "params": {"pin": "8", "fx": "alarm"} }]} }]} }]} }] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "sig": "v1:1213fb18db94247a9097e50d4b62360591730948213f790036bc21c8acf3bb83",
+  "category": "Bluetooth",
+  "color": "#1E88E5",
+  "blocks": [
+    {"type": "bt_hc05", "label": "HC-05 Bluetooth: module TX → pin {rx}, module RX → pin {tx}, {baud} baud", "shape": "statement", "tooltip": "Put in setup(). Uno / Nano / ESP8266 use SoftwareSerial; ESP32 uses its second hardware serial port on these pins. Android only (iPhones need BLE).", "params": [{"name": "rx", "type": "pin", "default": "10", "pins": "digital"}, {"name": "tx", "type": "pin", "default": "11", "pins": "digital"}, {"name": "baud", "type": "dropdown", "default": "9600", "options": ["9600", "38400", "115200"]}], "globals": ["#if !defined(ARDUINO_ARCH_ESP32)  // HC-05", "#include <SoftwareSerial.h>", "SoftwareSerial bt({rx}, {tx});  // RX, TX", "#else  // HC-05 on ESP32: hardware serial 2", "HardwareSerial bt(2);", "#endif  // HC-05"], "code": "#if defined(ARDUINO_ARCH_ESP32)\nbt.begin({baud}, SERIAL_8N1, {rx}, {tx});\n#else\nbt.begin({baud});\n#endif"},
+    {"type": "bt_available", "label": "Bluetooth has data", "shape": "expression", "output": "Boolean", "params": [], "code": "(bt.available() > 0)"},
+    {"type": "bt_read_line", "label": "Bluetooth read line", "shape": "expression", "output": "String", "tooltip": "Text up to the end of the line (waits up to 1 s)", "params": [], "helpers": ["// Text without the line ending\nString btTrim(String s_) {\n  s_.trim();\n  return s_;\n}"], "code": "btTrim(bt.readStringUntil('\\n'))"},
+    {"type": "bt_read_char", "label": "Bluetooth read character", "shape": "expression", "output": "String", "tooltip": "One character, as text (\"F\")", "params": [], "code": "String((char) bt.read())"},
+    {"type": "bt_read_number", "label": "Bluetooth read number", "shape": "expression", "output": "Number", "tooltip": "Waits up to 1 s for a number", "params": [], "code": "bt.parseInt()"},
+    {"type": "bt_send", "label": "Bluetooth send {value}", "shape": "statement", "params": [{"name": "value", "type": "expression", "default": "\"Hello\""}], "code": "bt.print({value});"},
+    {"type": "bt_send_line", "label": "Bluetooth send line {value}", "shape": "statement", "params": [{"name": "value", "type": "expression", "default": "\"Hello\""}], "code": "bt.println({value});"},
+    {"type": "bt_connected", "label": "Bluetooth connected", "shape": "expression", "output": "Boolean", "tooltip": "ESP32 Bluetooth and BLE: true while a phone is connected. HC-05: always true.", "params": [], "helpers": ["// Is a phone connected? (the HC-05 can't tell, so it always says yes)\ntemplate <class S> auto btLinked(S &s_, int) -> decltype(s_.hasClient()) { return s_.hasClient(); }\ntemplate <class S> bool btLinked(S &, long) { return true; }"], "code": "btLinked(bt, 0)"}
+  ]
+}

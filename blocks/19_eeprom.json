@@ -1,0 +1,25 @@
+{
+  "sig": "v1:cd28ad551145897ba0213afd095c2a892692e305e499510720bc57d891417a52",
+  "category": "EEPROM",
+  "color": "#8D6E63",
+  "blocks": [
+    { "type": "eeprom_write", "label": "EEPROM byte {addr} = {value}", "shape": "statement", "includes": ["EEPROM.h"],
+      "params": [{"name":"addr","type":"expression","default":"0","check":"Number"},{"name":"value","type":"expression","default":"0","check":"Number"}],
+      "code": "EEPROM.write({addr}, {value});" },
+    { "type": "eeprom_read", "label": "EEPROM byte {addr}", "shape": "expression", "includes": ["EEPROM.h"], "output": "Number",
+      "params": [{"name":"addr","type":"expression","default":"0","check":"Number"}],
+      "code": "EEPROM.read({addr})" },
+    { "type": "eeprom_put", "label": "EEPROM save {name} at {addr}", "shape": "statement", "includes": ["EEPROM.h"], "tooltip": "Saves a whole variable (any type)",
+      "params": [{"name":"name","type":"variable","default":""},{"name":"addr","type":"expression","default":"0","check":"Number"}],
+      "code": "EEPROM.put({addr}, {name});" },
+    { "type": "eeprom_get", "label": "EEPROM load {name} from {addr}", "shape": "statement", "includes": ["EEPROM.h"],
+      "params": [{"name":"name","type":"variable","default":""},{"name":"addr","type":"expression","default":"0","check":"Number"}],
+      "code": "EEPROM.get({addr}, {name});" },
+    { "type": "eeprom_begin", "label": "EEPROM.begin({size}) (ESP)", "shape": "statement", "includes": ["EEPROM.h"], "tooltip": "ESP32 / ESP8266 only \u2014 call in setup() before using EEPROM",
+      "params": [{"name":"size","type":"number","default":"512"}],
+      "code": "EEPROM.begin({size});" },
+    { "type": "eeprom_commit", "label": "EEPROM.commit() (ESP)", "shape": "statement", "includes": ["EEPROM.h"], "tooltip": "ESP32 / ESP8266 only \u2014 writes your changes to flash",
+      "params": [],
+      "code": "EEPROM.commit();" }
+  ]
+}

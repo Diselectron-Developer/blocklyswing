@@ -1,0 +1,41 @@
+{
+  "sig": "v1:43eb70a394eca7c7f0fd15855f40087c7200ba38c5a20b87ef9eb2eaea3538a4",
+  "name": "ESP8266 NodeMCU",
+  "fqbn": "esp8266:esp8266:nodemcuv2",
+  "servoHeader": "Servo.h",
+  "includes": [],
+  "hideCategories": ["ESP32 Bluetooth"],
+  "defines": [],
+  "pins": {
+    "digital": [
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "LED_BUILTIN"
+    ],
+    "analog": [
+      "A0"
+    ],
+    "pwm": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ]
+  },
+  "headers": {
+    "wifi": "ESP8266WiFi.h",
+    "webserver": "ESP8266WebServer.h",
+    "webserverClass": "ESP8266WebServer"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sig": "v1:0a36c7027c41c51342c59b3a713b001b8689c11e8ae9775fe5948755a21b2f82",
+  "category": "Arrays",
+  "color": "#26A69A",
+  "blocks": [
+    { "type": "array_declare", "label": "{type} {name} [ {size} ]", "shape": "statement", "global": true, "tooltip": "Declares an array (global at top level)",
+      "params": [{"name":"type","type":"dropdown","default":"int","options":["int","long","float","byte","bool","char","String","const char*"]},{"name":"name","type":"text","default":"values"},{"name":"size","type":"number","default":"8"}],
+      "code": "{type} {name}[{size}];" },
+    { "type": "array_init", "label": "{type} {name} [ ] = {values}", "shape": "statement", "global": true, "tooltip": "Array with starting values, e.g. 2, 3, 4  or  \"red\", \"green\"",
+      "params": [{"name":"type","type":"dropdown","default":"int","options":["int","long","float","byte","bool","char","String","const char*"]},{"name":"name","type":"text","default":"pins"},{"name":"values","type":"free","default":"2, 3, 4"}],
+      "code": "{type} {name}[] = { {values} };" },
+    { "type": "array_length", "label": "length of {name}", "shape": "expression", "output": "Number",
+      "params": [{"name":"name","type":"variable","default":""}],
+      "code": "(sizeof({name}) / sizeof({name}[0]))" },
+    { "type": "array_get", "label": "{name} [ {index} ]", "shape": "expression",
+      "params": [{"name":"name","type":"variable","default":""},{"name":"index","type":"expression","default":"0","check":"Number"}],
+      "code": "{name}[{index}]" },
+    { "type": "array_set", "label": "set {name} [ {index} ] to {value}", "shape": "statement",
+      "params": [{"name":"name","type":"variable","default":""},{"name":"index","type":"expression","default":"0","check":"Number"},{"name":"value","type":"expression","default":"0"}],
+      "code": "{name}[{index}] = {value};" }
+  ]
+}

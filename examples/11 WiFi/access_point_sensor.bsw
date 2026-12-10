@@ -1,0 +1,36 @@
+{
+  "sig": "v1:cfe901572d1e6b9f0cdb5a2b2dc6b5ef559b2ac6dd404c8be0bab6f938e17398",
+  "example": {
+    "title": {
+      "en": "Sensor page on its own WiFi",
+      "si": "තමන්ගේම WiFi එකේ සංවේදක පිටුව",
+      "ta": "சொந்த WiFi யில் உணரி பக்கம்"
+    },
+    "description": {
+      "en": "No router needed: the board makes a WiFi network 'MyESP' (password 12345678). Join it and open 192.168.4.1 to see the light level on A0.",
+      "si": "රවුටරයක් අවශ්‍ය නැත: බෝඩ් එක 'MyESP' WiFi ජාලයක් සාදයි (මුරපදය 12345678). එයට සම්බන්ධ වී A0 ආලෝක මට්ටම බැලීමට 192.168.4.1 විවෘත කරන්න.",
+      "ta": "ரூட்டர் தேவையில்லை: பலகை 'MyESP' WiFi வலையை உருவாக்கும் (கடவுச்சொல் 12345678). அதில் இணைந்து A0 ஒளி அளவைக் காண 192.168.4.1 ஐத் திற."
+    },
+    "builtin": true
+  },
+  "app": "BlocklySwing",
+  "version": 2,
+  "board": "ESP8266 NodeMCU",
+  "fqbn": "esp8266:esp8266:nodemcuv2",
+  "stacks": [
+    { "x": 40, "y": 30, "blocks": [
+      { "type": "setup", "params": {}, "slots": {"children": [
+        { "type": "wifi_ap", "params": {"ssid": "MyESP", "password": "12345678"} },
+        { "type": "web_on", "params": {"path": "/", "func": "showLight"} },
+        { "type": "web_begin", "params": {"port": "80"} }]} }] },
+    { "x": 40, "y": 226, "blocks": [
+      { "type": "loop", "params": {}, "slots": {"children": [
+        { "type": "web_handle", "params": {} }]} }] },
+    { "x": 600, "y": 30, "blocks": [
+      { "type": "func_def", "params": {"rtype": "void", "name": "showLight", "params": ""}, "slots": {"children": [
+        { "type": "web_send", "params": {"status": "200", "mime": "text/plain", "body": "x"}, "inputs": {"body": [
+          { "type": "text_join", "params": {"a": "x", "b": "x"}, "inputs": {"a": [
+            { "type": "text", "params": {"text": "Light: "} }], "b": [
+            { "type": "analog_read", "params": {"pin": "A0"} }]} }]} }]} }] }
+  ]
+}
